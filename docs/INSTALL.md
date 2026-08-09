@@ -24,6 +24,7 @@ Execute SQL in numeric order. The installer renders placeholders automatically.
 4. `40_screen_labels.sql`: maps Customer ID, Package, Package Status, and Current Balance for INBOUND.
 5. `50_ivr_did_carrier.template.sql`: creates the menu, six menu options, DID, and SIP carrier. Verify in Admin: 0 CALLCENTER, 1 MARKETING, 2 ADMINISTRATION, 3 TECHNICAL, timeout CALLCENTER, invalid CALLCENTER.
 6. `60_internal_agent_chat.sql`: enables system/campaign internal chat and permits the AGENTS user group to chat across logged-in user groups.
+7. `70_agent_visibility.sql`: enables agent-sidebar status duration and each agent's own call-log view for the AGENTS group.
 
 Verify that all active agents have `agent_choose_ingroups=1`. Agents select needed queues at login. INBOUND must remain `INBOUND_MAN`, auto dial level `1.0`, inbound enabled, with `manual_dial_override=ALLOW_ALL`, manual dial list 1000, dial prefix 9, and `omit_phone_code=Y`. This lets an INBOUND agent place a manual outbound call without disabling inbound queue delivery. OUTBOUND stays MANUAL level `0`, inbound disabled, with override `ALLOW_ALL`, manual dial list 1001, and the same prefix/phone-code behavior.
 

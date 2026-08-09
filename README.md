@@ -8,6 +8,8 @@ Both campaigns set `omit_phone_code=Y`. This is required because agents enter th
 
 VICIdial internal chat is enabled globally and on both campaigns. Members of the `AGENTS` user group can discover and chat with logged-in users across all user groups through the **CHAT INTERNAL** panel. This enables staff chat only; no public/customer web-chat endpoint is configured.
 
+The `AGENTS` group also has **Agent Status View Time** and **Agent Call Log View** set to `Y`. All current and future standard agents inherit both permissions; individual call-log overrides remain `DISABLED` so the group policy stays authoritative.
+
 Start with [docs/INSTALL.md](docs/INSTALL.md). Never commit `.env` or production credentials.
 
 ## Layout

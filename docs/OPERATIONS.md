@@ -4,6 +4,7 @@
 - New logins start PAUSED by design; the agent must become active. INBOUND_MAN requires auto dial level 1.0.
 - INBOUND agents can place manual outbound calls because the campaign uses `manual_dial_override=ALLOW_ALL`. They should pause before dialing if they must not receive a queued inbound call. The generated manual lead is stored in list 1000.
 - If manual dialing immediately returns DC without a carrier INVITE, confirm `vicidial_server_carriers.dialplan_entry` is populated, set the server `rebuild_conf_files` flag to `Y`, run/wait for `ADMIN_keepalive_ALL.pl`, reload the dialplan, and verify `_90XXXXXXXXXX` exists in `vicidial-auto-external`. Do not hand-edit generated `extensions-vicidial.conf`.
+- If there is no Asterisk dialplan hit, inspect `vicidial_dial_log.extension`. It must be `9` plus the complete 11-digit national number. A value such as `9101720039748` means VICIdial also prepended `phone_code=1`; set the campaign `omit_phone_code=Y`, clear only verified orphaned `vicidial_auto_calls`, and have the agent finish/log out and back in before retrying.
 - A separate customer popup means an inbound group's `get_call_launch` reverted to WEBFORM; set it to NONE.
 - If the inline card is stale, finish the call, log out/in, and hard-refresh. Gracefully reload Apache after PHP changes.
 - `STATUS` blank with a registered phone usually indicates old browser code or a PAUSED session, not trunk failure.

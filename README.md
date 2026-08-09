@@ -4,6 +4,8 @@ Reproducible configuration for the customized ViciBox 12.0.2 / VICIdial installa
 
 Manual outbound calls use campaign access prefix `9`. The restricted carrier route accepts `9` followed by an 11-digit Bangladeshi national number beginning with `0`, strips only the prefix, sets the approved SIP DID as caller ID, and dials through `BTCL096`. For example, an agent enters `01720039748`; Asterisk receives `901720039748` and sends `01720039748` to the carrier.
 
+Both campaigns set `omit_phone_code=Y`. This is required because agents enter the complete national number: otherwise VICIdial prepends the lead's separate phone code and constructs an invalid extension such as `9101720039748`, which never reaches the Asterisk route.
+
 Start with [docs/INSTALL.md](docs/INSTALL.md). Never commit `.env` or production credentials.
 
 ## Layout

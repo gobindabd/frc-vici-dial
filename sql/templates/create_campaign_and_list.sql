@@ -6,17 +6,17 @@ START TRANSACTION;
 
 INSERT INTO vicidial_campaigns
     (campaign_id, campaign_name, active, dial_method, auto_dial_level,
-     campaign_allow_inbound, closer_campaigns, local_call_time, dial_prefix,
+     campaign_allow_inbound, closer_campaigns, local_call_time, dial_prefix, omit_phone_code,
      manual_dial_override, manual_dial_list_id, campaign_recording)
 VALUES
     ('__CAMPAIGN_ID__', '__CAMPAIGN_NAME__', 'Y', '__DIAL_METHOD__', '__AUTO_DIAL_LEVEL__',
-     '__ALLOW_INBOUND__', '__CLOSER_CAMPAIGNS__', '24hours', '9',
+     '__ALLOW_INBOUND__', '__CLOSER_CAMPAIGNS__', '24hours', '9', 'Y',
      'ALLOW_ALL', __LIST_ID__, 'ONDEMAND')
 ON DUPLICATE KEY UPDATE
     campaign_name=VALUES(campaign_name), active='Y', dial_method=VALUES(dial_method),
     auto_dial_level=VALUES(auto_dial_level), campaign_allow_inbound=VALUES(campaign_allow_inbound),
     closer_campaigns=VALUES(closer_campaigns), local_call_time=VALUES(local_call_time),
-    dial_prefix=VALUES(dial_prefix), manual_dial_override=VALUES(manual_dial_override),
+    dial_prefix=VALUES(dial_prefix), omit_phone_code=VALUES(omit_phone_code), manual_dial_override=VALUES(manual_dial_override),
     manual_dial_list_id=VALUES(manual_dial_list_id), campaign_recording=VALUES(campaign_recording);
 
 INSERT INTO vicidial_lists (list_id, list_name, campaign_id, active)

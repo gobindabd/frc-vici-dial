@@ -23,3 +23,4 @@
 
 - Enabled VICIdial's supported five-second WebRTC login delay so the agent conference call starts automatically after browser-phone registration.
 - Self-hosted VICIphone 3.0 and replaced its stock VICIphone header with the FRC Broadband logo.
+- Audited the VICIdial reporting/authentication schema and documented the separate admin CRM architecture and review-only CRM database proposal; no production schema was changed.

@@ -16,6 +16,8 @@ The Webphone URL uses the repository's locally hosted VICIphone 3.0 with the FRC
 
 Start with [docs/INSTALL.md](docs/INSTALL.md). Never commit `.env` or production credentials.
 
+The proposed separate administrator monitoring/reporting CRM has been audited and designed, but is not deployed. Review [docs/CRM_ARCHITECTURE.md](docs/CRM_ARCHITECTURE.md) and the unexecuted [docs/CRM_DATABASE_PROPOSAL.sql](docs/CRM_DATABASE_PROPOSAL.sql) before Phase 1.
+
 ## Layout
 
 - `assets/`: logos, production-ready WAV files, and Bangla source copy

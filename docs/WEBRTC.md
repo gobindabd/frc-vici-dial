@@ -18,6 +18,8 @@ After ACME renews the public certificate, run `scripts/sync_webrtc_cert.sh`, the
 
 Agents keep their existing phone-login password. Log out, close old softphones using the same extension, then log in through HTTPS. Allow microphone access when the browser asks. The embedded webphone registers automatically and auto-answers VICIdial calls. Only one active device should register per extension.
 
+The agent screen loads `config/agc/options.php`, where `webphone_call_seconds=5` gives the browser phone time to register and then automatically calls the agent conference. Agents should not need to press **Call Agent Again**. If browser permission or registration takes longer than five seconds, VICIdial may still show the recovery link; correct the browser/WSS registration problem instead of repeatedly clicking it.
+
 ## Verification
 
 Check `sip show peer EXTENSION`, `sip show peers`, `dialplan show EXTENSION@vicidial-auto-phones`, and browser developer-console errors. The dialplan must say `Dial(SIP/EXTENSION,...)`. A WSS test must return HTTP `101 Switching Protocols`. An offline browser correctly appears UNREACHABLE; it should become reachable after login.

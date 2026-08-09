@@ -35,6 +35,7 @@ chown root:www /etc/vicidial-frcbd.php
 chmod 0640 /etc/vicidial-frcbd.php
 install -d -o root -g www -m 0750 /srv/www/htdocs/frcbd
 install -o root -g www -m 0640 "$repo_dir/web/customer_lookup.php" /srv/www/htdocs/frcbd/customer_lookup.php
+install -o root -g www -m 0644 "$repo_dir/config/agc/options.php" /srv/www/htdocs/agc/options.php
 
 (cd / && patch --dry-run -N -p0 < "$repo_dir/patches/vicidial-agent-panel.patch" >/dev/null) && \
   (cd / && patch -N -p0 < "$repo_dir/patches/vicidial-agent-panel.patch") || echo 'Agent patch already applied or stock file differs; review manually.'
@@ -50,6 +51,7 @@ sed "s/__FAIL2BAN_IGNORE_IP__/${FAIL2BAN_IGNORE_IP:-127.0.0.1}/g" "$repo_dir/con
 chmod 0644 /etc/fail2ban/jail.d/asterisk.local
 install -m 0644 "$repo_dir/config/logrotate/asterisk" /etc/logrotate.d/asterisk
 php -l /srv/www/htdocs/agc/vicidial.php
+php -l /srv/www/htdocs/agc/options.php
 php -l /srv/www/htdocs/frcbd/customer_lookup.php
 asterisk -rx 'dialplan reload'
 asterisk -rx 'sip reload'

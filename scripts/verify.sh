@@ -3,6 +3,8 @@ set -euo pipefail
 repo_dir="$(cd "$(dirname "$0")/.." && pwd)"
 test -f "$repo_dir/.env" && { set -a; source "$repo_dir/.env"; set +a; }
 php -l /srv/www/htdocs/agc/vicidial.php
+php -l /srv/www/htdocs/agc/options.php
+grep -Eq "webphone_call_seconds[[:space:]]*=[[:space:]]*'5'" /srv/www/htdocs/agc/options.php
 php -l /srv/www/htdocs/frcbd/customer_lookup.php
 asterisk -rx 'sip show registry'
 asterisk -rx 'sip show peer 100'

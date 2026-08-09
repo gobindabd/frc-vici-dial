@@ -19,3 +19,6 @@
 - Enabled VICIdial internal chat globally and for both campaigns, allowing all standard agents to chat across logged-in user groups.
 - Enabled Agent Status View Time and Agent Call Log View for all 25 standard agents through the AGENTS user-group policy.
 - Created chan_sip WebRTC template `frm_webphone` and converted all 25 standard phones to embedded SIP webphones with WSS/DTLS/ICE; PJSIP is explicitly not used for agents.
+# 2026-08-10
+
+- Enabled VICIdial's supported five-second WebRTC login delay so the agent conference call starts automatically after browser-phone registration.

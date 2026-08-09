@@ -8,7 +8,7 @@ Start with [docs/INSTALL.md](docs/INSTALL.md). Never commit `.env` or production
 
 - `assets/`: logos, production-ready WAV files, and Bangla source copy
 - `config/`: hardened configuration templates
-- `sql/`: idempotent database configuration in execution order
+- `sql/`: idempotent deployment SQL plus reusable campaign, list, agent, and phone templates
 - `web/`: secure server-side billing proxy
 - `patches/`: agent-panel patch against stock VICIdial
 - `scripts/`: backup, install, verification, and audio-generation helpers
@@ -20,6 +20,8 @@ Start with [docs/INSTALL.md](docs/INSTALL.md). Never commit `.env` or production
 The repository intentionally excludes all live passwords and tokens. The production billing token, SIP password, DB password, and generated agent credentials must be supplied locally. Rotate any credential previously shared in chat before publishing this repository.
 
 For the first GitHub upload, follow [docs/GITHUB.md](docs/GITHUB.md). For a new server, follow [docs/INSTALL.md](docs/INSTALL.md).
+
+To create an additional campaign/list or agent/phone by hand, copy a file from `sql/templates/` and follow [docs/SQL_RECIPES.md](docs/SQL_RECIPES.md). Never edit and execute a template without replacing every placeholder, and never commit rendered SQL containing real passwords.
 
 ## Required change workflow
 

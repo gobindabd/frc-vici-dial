@@ -17,3 +17,5 @@ Custom behavior:
 After changes run `scripts/verify.sh`. Scan for secrets before every commit.
 
 The owner requires every requested change to be reflected in `README.md` and the relevant source/templates, validated, committed, and pushed to `origin/main`. Back up before modifying production. Do not finish a change with an uncommitted working tree or an unpushed commit unless GitHub access is blocked; if blocked, report the exact local commit and reason.
+
+For one-off campaign/list or user/phone creation, start from `sql/templates/` and follow `docs/SQL_RECIPES.md`. Preserve placeholders in Git; rendered SQL with live credentials belongs outside the repository.

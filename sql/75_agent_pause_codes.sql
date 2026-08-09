@@ -75,6 +75,20 @@ WHERE c.campaign_id IN ('INBOUND','OUTBOUND')
   );
 
 UPDATE vicidial_pause_codes
+SET pause_code_name='90 Minute Break', billable='NO', time_limit=5400,
+    require_mgr_approval='NO'
+WHERE campaign_id IN ('INBOUND','OUTBOUND') AND pause_code='BRK90';
+INSERT INTO vicidial_pause_codes
+    (pause_code,pause_code_name,billable,campaign_id,time_limit,require_mgr_approval)
+SELECT 'BRK90','90 Minute Break','NO',c.campaign_id,5400,'NO'
+FROM vicidial_campaigns c
+WHERE c.campaign_id IN ('INBOUND','OUTBOUND')
+  AND NOT EXISTS (
+    SELECT 1 FROM vicidial_pause_codes p
+    WHERE p.campaign_id=c.campaign_id AND p.pause_code='BRK90'
+  );
+
+UPDATE vicidial_pause_codes
 SET pause_code_name='Lunch Break', billable='NO', time_limit=0,
     require_mgr_approval='NO'
 WHERE campaign_id IN ('INBOUND','OUTBOUND') AND pause_code='LUNCH';

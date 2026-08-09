@@ -20,7 +20,7 @@ Custom behavior:
 12. All standard agent phones are chan_sip WebRTC: `protocol=SIP`, `is_webphone=Y`, template `frm_webphone`. Never convert them to PJSIP. Sync certificates into `/etc/asterisk/keys` after ACME renewal.
 13. System Webphone URL must use the local FRC-branded VICIphone at `https://PUBLIC_FQDN/viciphone/viciphone.php`; preserve upstream license/commit metadata when updating it.
 14. The admin CRM is a separate planned application. Never alter core VICIdial tables or apply `docs/CRM_DATABASE_PROPOSAL.sql` without explicit approval; use a read-only VICIdial DB account and a separate CRM database.
-15. Native pause-code mapping is BRK10/BRK20 → BREAK, LUNCH → LUNCH, MEET → MEETING. Both campaigns use `agent_pause_codes_active=FORCE`; only BRK10/BRK20 have enforced limits unless the user specifies others.
+15. Native pause-code mapping is BRK10/BRK20/BRK30 → BREAK, LUNCH → LUNCH, MEET → MEETING. Both campaigns use `agent_pause_codes_active=FORCE`; BRK10/BRK20/BRK30 enforce 600/1200/1800-second limits.
 
 After changes run `scripts/verify.sh`. Scan for secrets before every commit.
 

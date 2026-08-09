@@ -20,3 +20,16 @@ Start with [docs/INSTALL.md](docs/INSTALL.md). Never commit `.env` or production
 The repository intentionally excludes all live passwords and tokens. The production billing token, SIP password, DB password, and generated agent credentials must be supplied locally. Rotate any credential previously shared in chat before publishing this repository.
 
 For the first GitHub upload, follow [docs/GITHUB.md](docs/GITHUB.md). For a new server, follow [docs/INSTALL.md](docs/INSTALL.md).
+
+## Required change workflow
+
+For every requested server, database, dialplan, agent-panel, branding, audio, or security change:
+
+1. Back up the affected production files or database tables.
+2. Apply and verify the live change.
+3. Update the reproducible templates, SQL, assets, or scripts in this repository.
+4. Update this README and the relevant detailed documentation or change history.
+5. Run syntax, patch, and credential-safety checks appropriate to the change.
+6. Commit the reviewed files and push `main` to GitHub.
+
+Do not leave a production-only change undocumented or absent from source control. Never commit live credentials, `.env`, database dumps, or server backups.

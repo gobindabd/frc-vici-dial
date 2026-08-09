@@ -5,6 +5,20 @@ SET agent_pause_codes_active='FORCE'
 WHERE campaign_id IN ('INBOUND','OUTBOUND');
 
 UPDATE vicidial_pause_codes
+SET pause_code_name='5 Minute Break', billable='NO', time_limit=300,
+    require_mgr_approval='NO'
+WHERE campaign_id IN ('INBOUND','OUTBOUND') AND pause_code='BRK05';
+INSERT INTO vicidial_pause_codes
+    (pause_code,pause_code_name,billable,campaign_id,time_limit,require_mgr_approval)
+SELECT 'BRK05','5 Minute Break','NO',c.campaign_id,300,'NO'
+FROM vicidial_campaigns c
+WHERE c.campaign_id IN ('INBOUND','OUTBOUND')
+  AND NOT EXISTS (
+    SELECT 1 FROM vicidial_pause_codes p
+    WHERE p.campaign_id=c.campaign_id AND p.pause_code='BRK05'
+  );
+
+UPDATE vicidial_pause_codes
 SET pause_code_name='10 Minute Break', billable='NO', time_limit=600,
     require_mgr_approval='NO'
 WHERE campaign_id IN ('INBOUND','OUTBOUND') AND pause_code='BRK10';
@@ -44,6 +58,20 @@ WHERE c.campaign_id IN ('INBOUND','OUTBOUND')
   AND NOT EXISTS (
     SELECT 1 FROM vicidial_pause_codes p
     WHERE p.campaign_id=c.campaign_id AND p.pause_code='BRK30'
+  );
+
+UPDATE vicidial_pause_codes
+SET pause_code_name='60 Minute Break', billable='NO', time_limit=3600,
+    require_mgr_approval='NO'
+WHERE campaign_id IN ('INBOUND','OUTBOUND') AND pause_code='BRK60';
+INSERT INTO vicidial_pause_codes
+    (pause_code,pause_code_name,billable,campaign_id,time_limit,require_mgr_approval)
+SELECT 'BRK60','60 Minute Break','NO',c.campaign_id,3600,'NO'
+FROM vicidial_campaigns c
+WHERE c.campaign_id IN ('INBOUND','OUTBOUND')
+  AND NOT EXISTS (
+    SELECT 1 FROM vicidial_pause_codes p
+    WHERE p.campaign_id=c.campaign_id AND p.pause_code='BRK60'
   );
 
 UPDATE vicidial_pause_codes

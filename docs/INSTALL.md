@@ -25,7 +25,7 @@ Execute SQL in numeric order. The installer renders placeholders automatically.
 5. `50_ivr_did_carrier.template.sql`: creates the menu, six menu options, DID, and SIP carrier. Verify in Admin: 0 CALLCENTER, 1 MARKETING, 2 ADMINISTRATION, 3 TECHNICAL, timeout CALLCENTER, invalid CALLCENTER.
 6. `60_internal_agent_chat.sql`: enables system/campaign internal chat and permits the AGENTS user group to chat across logged-in user groups.
 7. `70_agent_visibility.sql`: enables agent-sidebar status duration and each agent's own call-log view for the AGENTS group.
-8. `75_agent_pause_codes.sql`: enables mandatory pause-reason selection and adds BRK10, BRK20, BRK30, LUNCH and MEET to both campaigns.
+8. `75_agent_pause_codes.sql`: enables mandatory pause-reason selection and adds BRK05, BRK10, BRK20, BRK30, BRK60, LUNCH and MEET to both campaigns.
 9. `80_sip_webrtc_webphones.template.sql`: creates `frm_webphone` and converts standard phones to embedded chan_sip WebRTC phones. Run the certificate sync first.
 
 The installer deploys the FRC-branded VICIphone 3.0 under `/srv/www/htdocs/viciphone` and sets System Settings → Webphone URL to the local HTTPS endpoint. This avoids dependence on the hosted VICIphone logo and keeps the phone frontend version reproducible.

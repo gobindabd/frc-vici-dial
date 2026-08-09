@@ -116,7 +116,7 @@ Use authenticated AJAX polling, which fits Apache/mod_php and the current VICIdi
 
 Do not hold PHP processes open with WebSockets or server-sent events in the first release. A dedicated push service is justified only if polling load becomes measurable.
 
-Live status mapping uses `vicidial_live_agents.status`, `pause_code`, `comments`, `last_state_change`, call timestamps and heartbeat age. `READY`, `INCALL`, `PAUSED`, `DISPO` and disconnected states must be derived explicitly. BRK10, BRK20 and BRK30 map to BREAK, LUNCH maps to LUNCH, and MEET maps to MEETING. Stale `last_update_time` becomes DEAD/disconnected after a configurable threshold.
+Live status mapping uses `vicidial_live_agents.status`, `pause_code`, `comments`, `last_state_change`, call timestamps and heartbeat age. `READY`, `INCALL`, `PAUSED`, `DISPO` and disconnected states must be derived explicitly. BRK05, BRK10, BRK20, BRK30 and BRK60 map to BREAK, LUNCH maps to LUNCH, and MEET maps to MEETING. Stale `last_update_time` becomes DEAD/disconnected after a configurable threshold.
 
 ## 7. Recording access strategy
 

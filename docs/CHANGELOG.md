@@ -26,3 +26,4 @@
 - Audited the VICIdial reporting/authentication schema and documented the separate admin CRM architecture and review-only CRM database proposal; no production schema was changed.
 - Added mandatory BRK10, BRK20, LUNCH and MEET pause reasons to both native VICIdial campaigns for accurate break reporting.
 - Added BRK30 as a mandatory selectable 30-minute break reason with a 1,800-second limit.
+- Added BRK05 and BRK60 as mandatory selectable 5-minute and 60-minute break reasons.

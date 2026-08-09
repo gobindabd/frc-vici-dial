@@ -116,7 +116,7 @@ Use authenticated AJAX polling, which fits Apache/mod_php and the current VICIdi
 
 Do not hold PHP processes open with WebSockets or server-sent events in the first release. A dedicated push service is justified only if polling load becomes measurable.
 
-Live status mapping uses `vicidial_live_agents.status`, `pause_code`, `comments`, `last_state_change`, call timestamps and heartbeat age. `READY`, `INCALL`, `PAUSED`, `DISPO` and disconnected states must be derived explicitly. BREAK and LUNCH require configured pause-code mappings; status text must not be guessed. Stale `last_update_time` becomes DEAD/disconnected after a configurable threshold.
+Live status mapping uses `vicidial_live_agents.status`, `pause_code`, `comments`, `last_state_change`, call timestamps and heartbeat age. `READY`, `INCALL`, `PAUSED`, `DISPO` and disconnected states must be derived explicitly. BRK10 and BRK20 map to BREAK, LUNCH maps to LUNCH, and MEET maps to MEETING. Stale `last_update_time` becomes DEAD/disconnected after a configurable threshold.
 
 ## 7. Recording access strategy
 
@@ -169,4 +169,4 @@ The first implementation should ship with an explicit BTCL096 mapping proposal a
 
 ### Gate before Phase 1
 
-Approve the separate CRM schema and role policy. Decide whether to enable VICIdial password hashing as its own controlled project. Decide which pause codes represent BREAK and LUNCH. Decide whether recording access should be enabled and whether INBOUND/OUTBOUND recording should remain ONDEMAND. Confirm the BTCL096 vendor mapping using real completed carrier events.
+Approve the separate CRM schema and role policy. Decide whether to enable VICIdial password hashing as its own controlled project. Decide whether LUNCH and MEET need enforced limits. Decide whether recording access should be enabled and whether INBOUND/OUTBOUND recording should remain ONDEMAND. Confirm the BTCL096 vendor mapping using real completed carrier events.

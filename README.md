@@ -10,6 +10,8 @@ VICIdial internal chat is enabled globally and on both campaigns. Members of the
 
 The `AGENTS` group also has **Agent Status View Time** and **Agent Call Log View** set to `Y`. All current and future standard agents inherit both permissions; individual call-log overrides remain `DISABLED` so the group policy stays authoritative.
 
+INBOUND and OUTBOUND use mandatory native VICIdial pause reasons: 10-minute break (`BRK10`), 20-minute break (`BRK20`), lunch (`LUNCH`) and meeting (`MEET`). Only the two explicitly timed breaks currently enforce automatic limits.
+
 All 25 standard phones are embedded SIP WebRTC phones. They deliberately use `chan_sip` protocol `SIP`—not PJSIP—with configuration template `frm_webphone`, WSS on TCP 8089, DTLS-SRTP/ICE, RTP 10000–20000, and Opus/ulaw/alaw. See [docs/WEBRTC.md](docs/WEBRTC.md) for certificate renewal, browser permissions, testing, and troubleshooting.
 The agent screen waits five seconds for the embedded phone to register and then calls the agent conference automatically; normal logins do not require **Call Agent Again**.
 The Webphone URL uses the repository's locally hosted VICIphone 3.0 with the FRC Broadband header logo.

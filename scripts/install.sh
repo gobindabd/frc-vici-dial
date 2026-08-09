@@ -17,7 +17,7 @@ export DB_HOST DB_NAME DB_USER DB_PASS
 
 render_sql="$(mktemp -d /tmp/frc-vicidial.XXXXXX)"
 trap 'rm -rf "$render_sql"' EXIT
-for sql in 10_campaigns_groups_lists.sql 20_agents_phones.sql 30_support_dispositions.sql 40_screen_labels.sql 50_ivr_did_carrier.template.sql 60_internal_agent_chat.sql 70_agent_visibility.sql 80_sip_webrtc_webphones.template.sql; do
+for sql in 10_campaigns_groups_lists.sql 20_agents_phones.sql 30_support_dispositions.sql 40_screen_labels.sql 50_ivr_did_carrier.template.sql 60_internal_agent_chat.sql 70_agent_visibility.sql 75_agent_pause_codes.sql 80_sip_webrtc_webphones.template.sql; do
   sed -e "s/__SERVER_IP__/$SERVER_IP/g" -e "s/__PUBLIC_FQDN__/$PUBLIC_FQDN/g" -e "s/__SIP_DID__/$SIP_DID/g" \
       -e "s/__SIP_USERNAME__/$SIP_USERNAME/g" -e "s/__SIP_PASSWORD__/$SIP_PASSWORD/g" -e "s/__SIP_PROVIDER_IP__/$SIP_PROVIDER_IP/g" \
       "$repo_dir/sql/$sql" > "$render_sql/$sql"

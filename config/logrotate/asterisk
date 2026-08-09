@@ -1,0 +1,14 @@
+/var/log/asterisk/messages /var/log/asterisk/security {
+    daily
+    maxsize 250M
+    rotate 7
+    missingok
+    notifempty
+    compress
+    dateext
+    create 0640 root root
+    sharedscripts
+    postrotate
+        /usr/sbin/asterisk -rx 'logger reload' >/dev/null 2>&1 || true
+    endscript
+}

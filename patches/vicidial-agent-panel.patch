@@ -1,0 +1,206 @@
+--- srv/www/htdocs/agc/vicidial.php.orig
++++ srv/www/htdocs/agc/vicidial.php
+@@ -25961,6 +25961,203 @@
+ 
+ <audio id='ChatAudioAlertFile'><source src="sounds/chat_alert.mp3" type="audio/mpeg"></audio>
+ <audio id='EmailAudioAlertFile'><source src="sounds/email_alert.mp3" type="audio/mpeg"></audio>
++
++<!-- FRCBD secure inline billing lookup. The API credential remains server-side. -->
++<style>#frcCustomerPanel.frc-collapsed{height:2.25rem!important}</style>
++<div id="frcCustomerPanel" style="display:none;position:absolute;z-index:9999;background:#fff;border:1px solid #aeb7c2;border-radius:10px;box-shadow:0 3px 14px rgba(9,30,66,.22);overflow:hidden;">
++    <div id="frcCustomerHandle" style="height:2.25rem;box-sizing:border-box;padding:.45rem .7rem;background:#175cd3;color:#fff;font:bold .9rem Arial,sans-serif;cursor:move;touch-action:none;user-select:none;display:flex;align-items:center;justify-content:space-between;">
++        <span>FRC Customer Information</span>
++        <button id="frcCustomerToggle" type="button" title="Minimize customer information" aria-label="Minimize customer information" style="width:1.8rem;height:1.8rem;border:0;border-radius:50%;background:#fff;color:#175cd3;font:bold 1.2rem/1 Arial,sans-serif;cursor:pointer;padding:0;">&minus;</button>
++    </div>
++    <iframe id="frcCustomerFrame" title="FRCBD Customer Information" src="about:blank" scrolling="no" style="display:block;width:100%;height:calc(100% - 2.25rem);border:0;background:#f5f7fa;overflow:hidden;"></iframe>
++</div>
++<script>
++(function () {
++    "use strict";
++    var panel = document.getElementById("frcCustomerPanel");
++    var frame = document.getElementById("frcCustomerFrame");
++    var handle = document.getElementById("frcCustomerHandle");
++    var toggle = document.getElementById("frcCustomerToggle");
++    var agentUser = <?php echo json_encode((string)$VD_login, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
++    var agentSession = <?php echo json_encode((string)$session_id, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
++    var lastLookupKey = "";
++    var lastAutoFilledKey = "";
++    var userPositioned = false;
++    var collapsed = false;
++    var dispositionWasVisible = false;
++    var dragState = null;
++
++    function layoutFrcCustomerPanel() {
++        if (userPositioned) {
++            return;
++        }
++        var mainPanel = document.getElementById("MainPanel");
++        var workspace = mainPanel ? mainPanel.getElementsByTagName("table")[0] : null;
++        if (!workspace) {
++            return;
++        }
++
++        var bounds = workspace.getBoundingClientRect();
++        panel.style.left = (window.pageXOffset + bounds.left + (bounds.width * 0.62)) + "px";
++        panel.style.top = (window.pageYOffset + bounds.top + (bounds.height * 0.09)) + "px";
++        panel.style.width = (bounds.width * 0.36) + "px";
++        panel.style.height = collapsed
++            ? handle.getBoundingClientRect().height + "px"
++            : (bounds.height * 0.52) + "px";
++    }
++
++    function setCollapsed(value) {
++        collapsed = value;
++        panel.classList.toggle("frc-collapsed", collapsed);
++        frame.style.display = collapsed ? "none" : "block";
++        toggle.textContent = collapsed ? "+" : "−";
++        toggle.title = collapsed ? "Open customer information" : "Minimize customer information";
++        toggle.setAttribute("aria-label", toggle.title);
++        if (collapsed) {
++            panel.style.height = handle.getBoundingClientRect().height + "px";
++        } else {
++            userPositioned = false;
++            layoutFrcCustomerPanel();
++        }
++    }
++
++    function dispositionVisible() {
++        var disposition = document.getElementById("DispoSelectBox");
++        if (!disposition) {
++            return false;
++        }
++        var style = window.getComputedStyle(disposition);
++        return style.display !== "none" && style.visibility !== "hidden" && disposition.getBoundingClientRect().height > 0;
++    }
++
++    handle.addEventListener("pointerdown", function (event) {
++        if (event.target === toggle) {
++            return;
++        }
++        var bounds = panel.getBoundingClientRect();
++        dragState = {x: event.clientX, y: event.clientY, left: bounds.left, top: bounds.top};
++        handle.setPointerCapture(event.pointerId);
++        event.preventDefault();
++    });
++
++    handle.addEventListener("pointermove", function (event) {
++        if (!dragState) {
++            return;
++        }
++        var left = dragState.left + event.clientX - dragState.x;
++        var top = dragState.top + event.clientY - dragState.y;
++        var maxLeft = Math.max(0, window.innerWidth - panel.offsetWidth);
++        var maxTop = Math.max(0, window.innerHeight - handle.offsetHeight);
++        panel.style.left = (window.pageXOffset + Math.max(0, Math.min(left, maxLeft))) + "px";
++        panel.style.top = (window.pageYOffset + Math.max(0, Math.min(top, maxTop))) + "px";
++        userPositioned = true;
++    });
++
++    function stopDragging(event) {
++        if (dragState && handle.hasPointerCapture(event.pointerId)) {
++            handle.releasePointerCapture(event.pointerId);
++        }
++        dragState = null;
++    }
++
++    handle.addEventListener("pointerup", stopDragging);
++    handle.addEventListener("pointercancel", stopDragging);
++    toggle.addEventListener("click", function (event) {
++        event.stopPropagation();
++        setCollapsed(!collapsed);
++    });
++
++    frame.addEventListener("load", function () {
++        var documentInFrame;
++        try {
++            documentInFrame = frame.contentDocument;
++        } catch (error) {
++            return;
++        }
++        if (!documentInFrame || !lastLookupKey || lastAutoFilledKey === lastLookupKey) {
++            return;
++        }
++
++        function billingValue(name) {
++            var cell = documentInFrame.querySelector('[data-frc-field="' + name + '"]');
++            if (!cell) {
++                return "";
++            }
++            var value = String(cell.textContent || "").trim();
++            return value === "—" ? "" : value;
++        }
++
++        function setLeadField(id, value) {
++            var field = document.getElementById(id);
++            if (field && value) {
++                field.value = value;
++            }
++        }
++
++        var fullName = billingValue("CallerName").replace(/_+/g, " ").replace(/\s+/g, " ").trim();
++        var nameParts = fullName ? fullName.split(" ") : [];
++        var firstName = nameParts.shift() || "";
++        var lastName = nameParts.join(" ");
++
++        setLeadField("first_name", firstName);
++        setLeadField("last_name", lastName);
++        setLeadField("vendor_lead_code", billingValue("CallerID"));
++        setLeadField("address1", billingValue("PackageName"));
++        setLeadField("address2", billingValue("PackageStatus"));
++        setLeadField("city", billingValue("CurrentBalance"));
++
++        lastAutoFilledKey = lastLookupKey;
++        if (typeof CustomerData_update === "function") {
++            CustomerData_update("NO");
++        }
++    });
++
++    function fieldValue(id) {
++        var field = document.getElementById(id);
++        return field ? String(field.value || "").trim() : "";
++    }
++
++    function refreshFrcCustomerPanel() {
++        var phone = fieldValue("phone_number").replace(/[^0-9+]/g, "");
++        var leadId = fieldValue("lead_id").replace(/[^0-9]/g, "");
++        var lookupKey = phone + "|" + leadId;
++
++        if (!phone || !leadId || leadId === "0") {
++            panel.style.display = "none";
++            if (lastLookupKey) {
++                frame.src = "about:blank";
++                lastLookupKey = "";
++                lastAutoFilledKey = "";
++            }
++            return;
++        }
++
++        layoutFrcCustomerPanel();
++        panel.style.display = "block";
++        if (lookupKey === lastLookupKey) {
++            var isDispositionVisible = dispositionVisible();
++            if (isDispositionVisible && !dispositionWasVisible) {
++                setCollapsed(true);
++            }
++            dispositionWasVisible = isDispositionVisible;
++            return;
++        }
++
++        lastLookupKey = lookupKey;
++        dispositionWasVisible = false;
++        userPositioned = false;
++        setCollapsed(false);
++        frame.src = "/frcbd/customer_lookup.php?compact=1&phone=" + encodeURIComponent(phone)
++            + "&user=" + encodeURIComponent(agentUser)
++            + "&session_id=" + encodeURIComponent(agentSession)
++            + "&lead_id=" + encodeURIComponent(leadId);
++    }
++
++    window.addEventListener("resize", layoutFrcCustomerPanel);
++    window.setInterval(refreshFrcCustomerPanel, 1000);
++    refreshFrcCustomerPanel();
++}());
++</script>
+ <?php
+ if ($SSagent_screen_timer == 'setTimeoutAudioLoop')
+ 	{

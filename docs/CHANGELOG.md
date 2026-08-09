@@ -1,0 +1,14 @@
+# Implemented customization history
+
+- Audited ViciBox/VICIdial services and repaired Asterisk Fail2ban logging.
+- Added Asterisk `messages`/`security` rotation.
+- Created 25 SIP phones and least-privilege agents.
+- Created INBOUND and OUTBOUND campaigns; lists 998/999 were reassigned and lists 1000/1001 created.
+- Created CALLCENTER, MARKETING, ADMINISTRATION, and TECHNICAL queues.
+- Created registered SIP carrier, DID, Bangla call menu, timeout/invalid fallback, and corrected PJSIP external IP placeholders.
+- Removed obsolete test phones that generated duplicate extension 102 warnings.
+- Installed FRC logos across agent/admin/chat surfaces.
+- Installed matching female Bangla IVR and regional MOH.
+- Added secure billing lookup, inline draggable/minimizable agent card, duplicate-popup suppression, and lead autofill/persistence.
+- Added 47 ISP support dispositions and preserved VICIdial global status semantics (`NEW`, `N`, `CALLBK`, etc.).
+- Standardized inbound readiness: INBOUND_MAN level 1.0, group choice enabled for all normal agents.

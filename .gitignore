@@ -1,0 +1,9 @@
+.env
+*.local
+*.secret
+*.pem
+*.key
+backups/
+tmp/
+vendor/
+.venv*/

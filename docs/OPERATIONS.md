@@ -1,0 +1,10 @@
+# Operations and troubleshooting
+
+- A queued call will not reach an agent unless the live status is READY or CLOSER, the campaign is INBOUND, and `closer_campaigns` contains the selected group.
+- New logins start PAUSED by design; the agent must become active. INBOUND_MAN requires auto dial level 1.0.
+- A separate customer popup means an inbound group's `get_call_launch` reverted to WEBFORM; set it to NONE.
+- If the inline card is stale, finish the call, log out/in, and hard-refresh. Gracefully reload Apache after PHP changes.
+- `STATUS` blank with a registered phone usually indicates old browser code or a PAUSED session, not trunk failure.
+- Duplicate extension warnings mean duplicate phone/dialplan entries. Resolve the database source rather than repeatedly editing generated config.
+- Back up before upgrades; upstream `install.pl` can overwrite `agc/vicidial.php`. Reapply/port the patch after validating against the new revision.
+- Rotate the billing token and SIP password periodically. Review Git history and secret-scanner results before publishing.

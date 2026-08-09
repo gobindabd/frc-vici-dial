@@ -1,0 +1,8 @@
+<?php
+declare(strict_types=1);
+return [
+    'api_url' => getenv('BILLING_API_URL') ?: 'https://billing.example.com/api/vicidial/lookup',
+    'api_key' => getenv('BILLING_API_TOKEN') ?: 'CHANGE_ME',
+    'connect_timeout' => 4,
+    'request_timeout' => 8,
+];

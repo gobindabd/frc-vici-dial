@@ -7,7 +7,7 @@ uses a dedicated read-only MariaDB identity.
 
 ## Included
 
-- Polished responsive owner dashboard with live KPI cards and hourly traffic.
+- Polished responsive owner dashboard with live KPI cards, circular quality/readiness charts and hourly inbound/outbound traffic bars.
 - Live Agents, Live Calls and Campaign Monitor with five-second polling.
 - Agent performance, individual timeline and date-range reports.
 - Unified inbound/outbound call history, filters and protected CSV export.

@@ -18,7 +18,7 @@ The Webphone URL uses the repository's locally hosted VICIphone 3.0 with the FRC
 
 Start with [docs/INSTALL.md](docs/INSTALL.md). Never commit `.env` or production credentials.
 
-The separate owner/admin monitoring and reporting CRM is deployed at `https://calling.frcbd.net/crm/`. It provides the executive dashboard, live agents/calls, campaign monitor, agent reporting/timelines, call history, protected recordings, vendor analytics, system health, attention center, exports, settings and audit trail. See [crm/README.md](crm/README.md), [docs/CRM_ARCHITECTURE.md](docs/CRM_ARCHITECTURE.md), and the original schema proposal in [docs/CRM_DATABASE_PROPOSAL.sql](docs/CRM_DATABASE_PROPOSAL.sql).
+The separate owner/admin monitoring and reporting CRM is deployed at `https://calling.frcbd.net/crm/`. It provides a chart-rich executive dashboard, live agents/calls, campaign monitor, agent reporting/timelines, call history, protected recordings, vendor analytics, system health, attention center, exports, settings and audit trail. See [crm/README.md](crm/README.md), [docs/CRM_ARCHITECTURE.md](docs/CRM_ARCHITECTURE.md), and the original schema proposal in [docs/CRM_DATABASE_PROPOSAL.sql](docs/CRM_DATABASE_PROPOSAL.sql).
 
 ## Layout
 

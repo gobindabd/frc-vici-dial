@@ -13,10 +13,11 @@ done
 
 export DB_HOST DB_NAME DB_USER DB_PASS
 "$repo_dir/scripts/backup.sh"
+"$repo_dir/scripts/sync_webrtc_cert.sh"
 
 render_sql="$(mktemp -d /tmp/frc-vicidial.XXXXXX)"
 trap 'rm -rf "$render_sql"' EXIT
-for sql in 10_campaigns_groups_lists.sql 20_agents_phones.sql 30_support_dispositions.sql 40_screen_labels.sql 50_ivr_did_carrier.template.sql 60_internal_agent_chat.sql 70_agent_visibility.sql; do
+for sql in 10_campaigns_groups_lists.sql 20_agents_phones.sql 30_support_dispositions.sql 40_screen_labels.sql 50_ivr_did_carrier.template.sql 60_internal_agent_chat.sql 70_agent_visibility.sql 80_sip_webrtc_webphones.template.sql; do
   sed -e "s/__SERVER_IP__/$SERVER_IP/g" -e "s/__PUBLIC_FQDN__/$PUBLIC_FQDN/g" -e "s/__SIP_DID__/$SIP_DID/g" \
       -e "s/__SIP_USERNAME__/$SIP_USERNAME/g" -e "s/__SIP_PASSWORD__/$SIP_PASSWORD/g" -e "s/__SIP_PROVIDER_IP__/$SIP_PROVIDER_IP/g" \
       "$repo_dir/sql/$sql" > "$render_sql/$sql"
@@ -51,6 +52,7 @@ install -m 0644 "$repo_dir/config/logrotate/asterisk" /etc/logrotate.d/asterisk
 php -l /srv/www/htdocs/agc/vicidial.php
 php -l /srv/www/htdocs/frcbd/customer_lookup.php
 asterisk -rx 'dialplan reload'
+asterisk -rx 'sip reload'
 asterisk -rx 'moh reload'
 fail2ban-client reload
 apachectl -k graceful

@@ -5,10 +5,12 @@ test -f "$repo_dir/.env" && { set -a; source "$repo_dir/.env"; set +a; }
 php -l /srv/www/htdocs/agc/vicidial.php
 php -l /srv/www/htdocs/frcbd/customer_lookup.php
 asterisk -rx 'sip show registry'
+asterisk -rx 'sip show peer 100'
 asterisk -rx 'moh show files'
 asterisk -rx 'dialplan show HELPDESK_IVR'
 asterisk -rx 'dialplan show vicidial-auto-external' | grep -q '_90XXXXXXXXXX'
+asterisk -rx 'dialplan show 100@vicidial-auto-phones' | grep -q 'Dial(SIP/100'
 fail2ban-client status asterisk
 logrotate -d /etc/logrotate.d/asterisk >/dev/null
 MYSQL_PWD="${DB_PASS:?}" mysql -h "${DB_HOST:-localhost}" -u "${DB_USER:?}" "${DB_NAME:-asterisk}" -e \
- "SELECT allow_chats AS system_chat FROM system_settings; SELECT campaign_id,active,dial_method,auto_dial_level,dial_prefix,omit_phone_code,manual_dial_override,manual_dial_list_id,allow_chats,screen_labels FROM vicidial_campaigns WHERE campaign_id IN ('INBOUND','OUTBOUND'); SELECT user_group,agent_status_viewable_groups,agent_status_view_time,agent_call_log_view,agent_allowed_chat_groups FROM vicidial_user_groups WHERE user_group='AGENTS'; SELECT carrier_id,active,LENGTH(dialplan_entry) dialplan_bytes FROM vicidial_server_carriers WHERE carrier_id='BTCL096'; SELECT group_id,active,get_call_launch FROM vicidial_inbound_groups WHERE group_id IN ('CALLCENTER','MARKETING','ADMINISTRATION','TECHNICAL'); SELECT COUNT(*) support_dispositions FROM vicidial_campaign_statuses WHERE campaign_id='INBOUND' AND category='SUPPORT';"
+ "SELECT allow_chats AS system_chat,default_webphone,webphone_url FROM system_settings; SELECT protocol,is_webphone,template_id,COUNT(*) webphones FROM phones WHERE active='Y' AND user_group='AGENTS' GROUP BY protocol,is_webphone,template_id; SELECT campaign_id,active,dial_method,auto_dial_level,dial_prefix,omit_phone_code,manual_dial_override,manual_dial_list_id,allow_chats,screen_labels FROM vicidial_campaigns WHERE campaign_id IN ('INBOUND','OUTBOUND'); SELECT user_group,agent_status_viewable_groups,agent_status_view_time,agent_call_log_view,agent_allowed_chat_groups FROM vicidial_user_groups WHERE user_group='AGENTS'; SELECT carrier_id,active,LENGTH(dialplan_entry) dialplan_bytes FROM vicidial_server_carriers WHERE carrier_id='BTCL096'; SELECT group_id,active,get_call_launch FROM vicidial_inbound_groups WHERE group_id IN ('CALLCENTER','MARKETING','ADMINISTRATION','TECHNICAL'); SELECT COUNT(*) support_dispositions FROM vicidial_campaign_statuses WHERE campaign_id='INBOUND' AND category='SUPPORT';"

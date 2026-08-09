@@ -18,3 +18,4 @@
 - Corrected manual dialing to omit the separate lead phone code, preventing malformed 13-digit extensions from stopping before Asterisk.
 - Enabled VICIdial internal chat globally and for both campaigns, allowing all standard agents to chat across logged-in user groups.
 - Enabled Agent Status View Time and Agent Call Log View for all 25 standard agents through the AGENTS user-group policy.
+- Created chan_sip WebRTC template `frm_webphone` and converted all 25 standard phones to embedded SIP webphones with WSS/DTLS/ICE; PJSIP is explicitly not used for agents.

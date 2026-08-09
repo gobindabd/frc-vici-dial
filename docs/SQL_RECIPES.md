@@ -45,12 +45,13 @@ Copy `sql/templates/create_user_and_phone.sql`. Replace:
 
 - `__EXTENSION__`: unused phone extension/login
 - `__SERVER_IP__`: VICIdial server IP as stored in `servers`
-- `__PHONE_PASSWORD__`: new SIP secret
+- `__PHONE_PASSWORD__`: phone-login password used on the VICIdial login page
+- `__REGISTRATION_SECRET__`: strong WebRTC SIP registration secret; distinct from the phone-login password
 - `__AGENT_USER__`: unique VICIdial agent login; it may match the extension
 - `__AGENT_PASSWORD__`: new VICIdial password
 - `__FULL_NAME__`: agent/phone description; escape single quotes
 - `__USER_GROUP__`: normally `AGENTS`
 
-The upsert deliberately does not overwrite passwords on an existing phone/user. Change existing credentials explicitly in VICIdial Admin after confirming the target. The user retains `agentcall_manual=0`; campaigns such as INBOUND grant manual dialing through `manual_dial_override=ALLOW_ALL`.
+The upsert deliberately does not overwrite passwords or registration secrets on an existing phone/user. It creates a chan_sip WebRTC phone using `frm_webphone`; create that template first with `80_sip_webrtc_webphones.template.sql`. Change existing credentials explicitly in VICIdial Admin after confirming the target. The user retains `agentcall_manual=0`; campaigns such as INBOUND grant manual dialing through `manual_dial_override=ALLOW_ALL`.
 
 After creating a phone, run the supported VICIdial configuration build process used by the server, check for duplicate extensions, reload the affected channel driver/dialplan, and confirm registration before agent login.

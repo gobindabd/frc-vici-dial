@@ -12,3 +12,4 @@
 - Added secure billing lookup, inline draggable/minimizable agent card, duplicate-popup suppression, and lead autofill/persistence.
 - Added 47 ISP support dispositions and preserved VICIdial global status semantics (`NEW`, `N`, `CALLBK`, etc.).
 - Standardized inbound readiness: INBOUND_MAN level 1.0, group choice enabled for all normal agents.
+- Enabled campaign-scoped manual outbound calls for INBOUND agents, using list 1000 without changing user-level permissions.

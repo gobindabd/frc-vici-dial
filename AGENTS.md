@@ -8,7 +8,7 @@ Custom behavior:
 
 1. DID enters `HELPDESK_IVR`.
 2. Digits 0/1/2/3 route to CALLCENTER/MARKETING/ADMINISTRATION/TECHNICAL; timeout and invalid route to CALLCENTER.
-3. Agents use campaign `INBOUND`, dial method `INBOUND_MAN`, auto dial level `1.0`, and choose inbound groups at login.
+3. Agents use campaign `INBOUND`, dial method `INBOUND_MAN`, auto dial level `1.0`, choose inbound groups at login, and may manually dial outbound through campaign override `ALLOW_ALL` using list 1000.
 4. `/frcbd/customer_lookup.php` validates live agent/session/lead/phone before calling billing with a server-side token.
 5. The patch embeds a responsive, draggable, minimizable card; it suppresses duplicate WEBFORM popups and autofills/saves customer name, ID, package, status, and balance.
 6. Field mapping: CallerName → first/last, CallerID → vendor_lead_code, PackageName → address1, PackageStatus → address2, balance → city. INBOUND screen labels rename these fields.

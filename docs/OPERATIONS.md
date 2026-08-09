@@ -2,6 +2,7 @@
 
 - A queued call will not reach an agent unless the live status is READY or CLOSER, the campaign is INBOUND, and `closer_campaigns` contains the selected group.
 - New logins start PAUSED by design; the agent must become active. INBOUND_MAN requires auto dial level 1.0.
+- INBOUND agents can place manual outbound calls because the campaign uses `manual_dial_override=ALLOW_ALL`. They should pause before dialing if they must not receive a queued inbound call. The generated manual lead is stored in list 1000.
 - A separate customer popup means an inbound group's `get_call_launch` reverted to WEBFORM; set it to NONE.
 - If the inline card is stale, finish the call, log out/in, and hard-refresh. Gracefully reload Apache after PHP changes.
 - `STATUS` blank with a registered phone usually indicates old browser code or a PAUSED session, not trunk failure.

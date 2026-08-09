@@ -15,4 +15,6 @@
 - `STATUS` blank with a registered phone usually indicates old browser code or a PAUSED session, not trunk failure.
 - Duplicate extension warnings mean duplicate phone/dialplan entries. Resolve the database source rather than repeatedly editing generated config.
 - Back up before upgrades; upstream `install.pl` can overwrite `agc/vicidial.php`. Reapply/port the patch after validating against the new revision.
+- The owner CRM lives separately: private PHP in `/opt/frc-vicidial-crm`, public entrypoint/assets in `/srv/www/htdocs/crm`, secrets in `/etc/frc-vicidial-crm.php`, and application data in `frc_vicidial_crm`. Deploy with `crm/scripts/deploy.sh`; verify with `crm/scripts/verify.sh`. Do not grant its read account write access to `asterisk`.
+- CRM recording playback additionally requires the VICIdial user's `access_recordings=1`. The current application must continue to deny playback when VICIdial denies it.
 - Rotate the billing token and SIP password periodically. Review Git history and secret-scanner results before publishing.

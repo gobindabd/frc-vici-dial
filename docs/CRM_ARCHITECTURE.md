@@ -1,6 +1,6 @@
 # FRC VICIdial Admin CRM: environment audit and architecture
 
-Status: design approved for review; no CRM database or application has been deployed.
+Status: implemented and deployed at `https://calling.frcbd.net/crm/`. This document remains the architecture and data-safety reference.
 
 ## 1. Existing technology stack
 
@@ -75,7 +75,7 @@ The UI is a responsive sidebar/topbar layout with reusable KPI cards, accessible
 
 ## 4. CRM-owned database
 
-Create a separate `frc_vicidial_crm` database. The proposed, **not executed**, DDL is in `docs/CRM_DATABASE_PROPOSAL.sql`. It does not alter VICIdial tables.
+The deployed application uses a separate `frc_vicidial_crm` database. Production DDL is maintained in `crm/database/schema.sql`; the original reviewed proposal remains in `docs/CRM_DATABASE_PROPOSAL.sql`. It does not alter VICIdial tables.
 
 Required tables:
 
@@ -89,7 +89,7 @@ Required tables:
 - `crm_system_samples`: safe CLI-collected server metrics.
 - `crm_agent_daily_summary`, `crm_vendor_hourly_summary`: optional generated summaries for long-range reports.
 
-Impact: a small separate database and scheduled summary jobs; no VICIdial table or call-flow impact. Rollback: revoke CRM accounts and drop only `frc_vicidial_crm`; the proposal includes the exact statement. The schema must be reviewed before execution.
+Impact: a small separate database with no VICIdial table or call-flow impact. Rollback: revoke CRM accounts and drop only `frc_vicidial_crm`; `crm/database/rollback.sql` contains the exact statement. The schema was reviewed and deployed after explicit owner approval.
 
 ## 5. Authentication and permissions
 
@@ -157,16 +157,16 @@ The first implementation should ship with an explicit BTCL096 mapping proposal a
 - Web code never executes shell commands or connects to Asterisk Manager. A root-owned CLI collector may write allowlisted metrics to `crm_system_samples`; the web user only reads them.
 - Use existing indexes first. Review `EXPLAIN` and slow-query evidence before proposing any core index; never add one automatically.
 
-## 10. Implementation phases
+## 10. Delivery phases and status
 
-1. **Foundation:** review/approve CRM DDL; create least-privilege DB identities; application skeleton, local assets, configuration, security headers, authentication, RBAC, sessions, CSRF and audit.
-2. **Live MVP:** dashboard KPIs, Live Agents, Live Calls, Campaign Monitor and 3–5 second polling with privacy masking.
-3. **Agent reporting:** individual agent page, timeline, login/logout, break/lunch mapping, performance and disposition breakdown.
-4. **Calls and recordings:** unified inbound/outbound history, indexed search, call detail, recording search and authorized range streaming.
-5. **Vendor analytics:** verified carrier mapping, unmapped diagnostics, daily/monthly quality metrics, ASR/ACD/concurrency and optional rates/cost.
-6. **Operations:** safe system collector, server health, configurable alert engine and full-screen wallboard.
-7. **Exports and hardening:** CSV, optional XLSX/PDF, cached summaries, integration/security tests, query-load tests, backup/restore and deployment runbook.
+1. **Foundation — deployed:** separate DDL, least-privilege DB identities, application structure, local assets, external configuration, security headers, authentication, RBAC, sessions, CSRF, throttling and audit.
+2. **Live monitoring — deployed:** owner KPIs, Live Agents, Live Calls, Campaign Monitor and five-second polling with privacy masking.
+3. **Agent reporting — deployed:** individual agent view, timeline, date ranges, break/lunch mapping, performance and disposition time.
+4. **Calls and recordings — deployed:** unified inbound/outbound history, indexed search, recording search and permission-controlled range streaming. Actual content depends on VICIdial recording policy and data.
+5. **Vendor analytics — deployed baseline:** BTCL usage, attempts, answers, failures, minutes, ASR and ACD. Multi-vendor mapping and cost require actual additional vendors/rates.
+6. **Operations — deployed baseline:** database-sourced server health and attention rules for stale agents, over-limit breaks and long calls; web code executes no shell commands.
+7. **Exports and hardening — deployed baseline:** protected CSV, integration/security checks, backups and deployment runbook. XLSX/PDF and scheduled delivery remain optional extensions.
 
-### Gate before Phase 1
+### Post-deployment decisions
 
-Approve the separate CRM schema and role policy. Decide whether to enable VICIdial password hashing as its own controlled project. Decide whether LUNCH and MEET need enforced limits. Decide whether recording access should be enabled and whether INBOUND/OUTBOUND recording should remain ONDEMAND. Confirm the BTCL096 vendor mapping using real completed carrier events.
+Decide whether to enable VICIdial password hashing as its own controlled project. Decide whether LUNCH and MEET need enforced limits. Decide whether recording access should be enabled and whether INBOUND/OUTBOUND recording should remain ONDEMAND. Add verified mapping/rates before introducing another vendor or treating calculated costs as billable totals.

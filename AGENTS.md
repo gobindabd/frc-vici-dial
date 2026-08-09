@@ -19,7 +19,7 @@ Custom behavior:
 11. The AGENTS group owns visibility policy: `agent_status_view_time=Y` and `agent_call_log_view=Y`; leave per-user call-log overrides disabled unless explicitly requested.
 12. All standard agent phones are chan_sip WebRTC: `protocol=SIP`, `is_webphone=Y`, template `frm_webphone`. Never convert them to PJSIP. Sync certificates into `/etc/asterisk/keys` after ACME renewal.
 13. System Webphone URL must use the local FRC-branded VICIphone at `https://PUBLIC_FQDN/viciphone/viciphone.php`; preserve upstream license/commit metadata when updating it.
-14. The admin CRM is a separate planned application. Never alter core VICIdial tables or apply `docs/CRM_DATABASE_PROPOSAL.sql` without explicit approval; use a read-only VICIdial DB account and a separate CRM database.
+14. The owner CRM is deployed separately at `/crm`: never alter core VICIdial tables for it. Use the `frc_crm_read` read-only VICIdial account, `frc_crm_app` for the separate CRM database, `/opt/frc-vicidial-crm` for private code, and `/etc/frc-vicidial-crm.php` for secrets.
 15. Native pause-code mapping is BRK05/BRK10/BRK20/BRK30/BRK60/BRK90 → BREAK, LUNCH → LUNCH, MEET → MEETING. Both campaigns use `agent_pause_codes_active=FORCE`; timed breaks enforce 300/600/1200/1800/3600/5400-second limits.
 
 After changes run `scripts/verify.sh`. Scan for secrets before every commit.

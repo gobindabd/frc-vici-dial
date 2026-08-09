@@ -64,4 +64,5 @@ asterisk -rx 'sip reload'
 asterisk -rx 'moh reload'
 fail2ban-client reload
 apachectl -k graceful
+"$repo_dir/crm/scripts/deploy.sh"
 "$repo_dir/scripts/verify.sh"

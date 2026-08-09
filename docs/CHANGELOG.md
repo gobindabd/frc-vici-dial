@@ -28,3 +28,4 @@
 - Added BRK30 as a mandatory selectable 30-minute break reason with a 1,800-second limit.
 - Added BRK05 and BRK60 as mandatory selectable 5-minute and 60-minute break reasons.
 - Added BRK90 as a mandatory selectable 90-minute break reason with a 5,400-second limit.
+- Built and deployed the separate FRC Command Center owner CRM with secure VICIdial-admin authentication, responsive executive UI, live monitoring, agent/call/campaign/vendor reports, recording controls, attention center, settings, exports and audit logging.

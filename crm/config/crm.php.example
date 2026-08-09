@@ -1,0 +1,16 @@
+<?php
+return [
+    'app_name' => 'FRC Command Center',
+    'base_path' => '/crm',
+    'timezone' => 'Asia/Dhaka',
+    'session_idle_seconds' => 1800,
+    'session_absolute_seconds' => 28800,
+    'vicidial_dsn' => 'mysql:host=localhost;dbname=asterisk;charset=utf8mb4',
+    'vicidial_user' => 'frc_crm_read',
+    'vicidial_password' => 'READ_CHANGE_ME',
+    'crm_dsn' => 'mysql:host=localhost;dbname=frc_vicidial_crm;charset=utf8mb4',
+    'crm_user' => 'frc_crm_app',
+    'crm_password' => 'APP_CHANGE_ME',
+    'recording_roots' => ['/var/spool/asterisk/monitorDONE'],
+    'phone_mask_visible_digits' => 4,
+];

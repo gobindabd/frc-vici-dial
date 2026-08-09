@@ -10,6 +10,7 @@ set +a
 for var in SERVER_IP PUBLIC_FQDN DB_HOST DB_NAME DB_USER DB_PASS BILLING_API_URL BILLING_API_TOKEN SIP_PROVIDER_IP SIP_DID SIP_USERNAME SIP_PASSWORD; do
   test -n "${!var:-}" && test "${!var}" != CHANGE_ME || { echo "Missing $var"; exit 1; }
 done
+
 export DB_HOST DB_NAME DB_USER DB_PASS
 "$repo_dir/scripts/backup.sh"
 
@@ -21,6 +22,10 @@ for sql in 10_campaigns_groups_lists.sql 20_agents_phones.sql 30_support_disposi
       "$repo_dir/sql/$sql" > "$render_sql/$sql"
   MYSQL_PWD="$DB_PASS" mysql -h "$DB_HOST" -u "$DB_USER" "$DB_NAME" < "$render_sql/$sql"
 done
+
+# Carrier/dialplan SQL sets rebuild_conf_files=Y. Run the same supported job used by cron
+# so the outbound route exists before the final Asterisk reload and verification.
+/usr/share/astguiclient/ADMIN_keepalive_ALL.pl || true
 
 install -d -o root -g www -m 0750 /etc
 sed -e "s#https://billing.example.com/api/vicidial/lookup#$BILLING_API_URL#" -e "s#'CHANGE_ME'#'$BILLING_API_TOKEN'#" \

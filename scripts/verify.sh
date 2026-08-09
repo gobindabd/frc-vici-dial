@@ -7,7 +7,8 @@ php -l /srv/www/htdocs/frcbd/customer_lookup.php
 asterisk -rx 'sip show registry'
 asterisk -rx 'moh show files'
 asterisk -rx 'dialplan show HELPDESK_IVR'
+asterisk -rx 'dialplan show vicidial-auto-external' | grep -q '_90XXXXXXXXXX'
 fail2ban-client status asterisk
 logrotate -d /etc/logrotate.d/asterisk >/dev/null
 MYSQL_PWD="${DB_PASS:?}" mysql -h "${DB_HOST:-localhost}" -u "${DB_USER:?}" "${DB_NAME:-asterisk}" -e \
- "SELECT campaign_id,active,dial_method,auto_dial_level,screen_labels FROM vicidial_campaigns WHERE campaign_id IN ('INBOUND','OUTBOUND'); SELECT group_id,active,get_call_launch FROM vicidial_inbound_groups WHERE group_id IN ('CALLCENTER','MARKETING','ADMINISTRATION','TECHNICAL'); SELECT COUNT(*) support_dispositions FROM vicidial_campaign_statuses WHERE campaign_id='INBOUND' AND category='SUPPORT';"
+ "SELECT campaign_id,active,dial_method,auto_dial_level,manual_dial_override,manual_dial_list_id,screen_labels FROM vicidial_campaigns WHERE campaign_id IN ('INBOUND','OUTBOUND'); SELECT carrier_id,active,LENGTH(dialplan_entry) dialplan_bytes FROM vicidial_server_carriers WHERE carrier_id='BTCL096'; SELECT group_id,active,get_call_launch FROM vicidial_inbound_groups WHERE group_id IN ('CALLCENTER','MARKETING','ADMINISTRATION','TECHNICAL'); SELECT COUNT(*) support_dispositions FROM vicidial_campaign_statuses WHERE campaign_id='INBOUND' AND category='SUPPORT';"

@@ -13,6 +13,7 @@ Custom behavior:
 5. The patch embeds a responsive, draggable, minimizable card; it suppresses duplicate WEBFORM popups and autofills/saves customer name, ID, package, status, and balance.
 6. Field mapping: CallerName → first/last, CallerID → vendor_lead_code, PackageName → address1, PackageStatus → address2, balance → city. INBOUND screen labels rename these fields.
 7. IVR and MOH use the same `bn-BD-NabanitaNeural` voice.
+8. Manual outbound calls use prefix 9 and generated pattern `_90XXXXXXXXXX`; the route strips the prefix and sends the national number through `SIP/BTCL096`. The database carrier entry is authoritative—never hand-edit generated `extensions-vicidial.conf`.
 
 After changes run `scripts/verify.sh`. Scan for secrets before every commit.
 

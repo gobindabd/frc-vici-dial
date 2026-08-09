@@ -2,6 +2,8 @@
 
 Reproducible configuration for the customized ViciBox 12.0.2 / VICIdial installation. It includes the BTCL-style SIP trunk template, inbound DID and Bangla IVR, inbound/outbound campaigns, four business queues, 25 phones and agents, support dispositions, FRC branding, matching female IVR/MOH audio, Fail2ban/log rotation, and the secure billing lookup embedded in the agent panel.
 
+Manual outbound calls use campaign access prefix `9`. The restricted carrier route accepts `9` followed by an 11-digit Bangladeshi national number beginning with `0`, strips only the prefix, sets the approved SIP DID as caller ID, and dials through `BTCL096`. For example, an agent enters `01720039748`; Asterisk receives `901720039748` and sends `01720039748` to the carrier.
+
 Start with [docs/INSTALL.md](docs/INSTALL.md). Never commit `.env` or production credentials.
 
 ## Layout

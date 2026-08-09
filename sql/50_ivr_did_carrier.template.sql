@@ -23,5 +23,10 @@ VALUES
  ('BTCL096','SIP __SIP_DID__',
   'register => __SIP_USERNAME__:__SIP_PASSWORD__@__SIP_PROVIDER_IP__:5060/__SIP_DID__','',
   '[BTCL096]\ntype=peer\ncontext=trunkinbound\nhost=__SIP_PROVIDER_IP__\nport=5060\nusername=__SIP_USERNAME__\nfromuser=__SIP_USERNAME__\nsecret=__SIP_PASSWORD__\ninsecure=port,invite\ndisallow=all\nallow=ulaw\nallow=alaw\ndtmfmode=rfc2833\nqualify=yes\nnat=force_rport,comedia',
-  'SIP','','','__SERVER_IP__','Y','Primary inbound/outbound SIP carrier','---ALL---')
-ON DUPLICATE KEY UPDATE carrier_name=VALUES(carrier_name),registration_string=VALUES(registration_string),account_entry=VALUES(account_entry),protocol='SIP',server_ip=VALUES(server_ip),active='Y';
+  'SIP','',
+  'exten => _90XXXXXXXXXX,1,AGI(agi://127.0.0.1:4577/call_log)\nexten => _90XXXXXXXXXX,n,Set(CALLERID(num)=__SIP_DID__)\nexten => _90XXXXXXXXXX,n,Dial(SIP/BTCL096/${EXTEN:1},60,tTo)\nexten => _90XXXXXXXXXX,n,Hangup()',
+  '__SERVER_IP__','Y','Primary inbound/outbound SIP carrier','---ALL---')
+ON DUPLICATE KEY UPDATE carrier_name=VALUES(carrier_name),registration_string=VALUES(registration_string),account_entry=VALUES(account_entry),protocol='SIP',dialplan_entry=VALUES(dialplan_entry),server_ip=VALUES(server_ip),active='Y';
+
+-- Tell VICIdial's supported generator to rebuild extensions-vicidial.conf.
+UPDATE servers SET rebuild_conf_files='Y' WHERE server_ip='__SERVER_IP__';

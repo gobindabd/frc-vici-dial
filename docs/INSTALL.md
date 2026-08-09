@@ -28,7 +28,7 @@ Verify that all active agents have `agent_choose_ingroups=1`. Agents select need
 
 ## 5. SIP carrier and NAT
 
-Create carrier `BTCL096` in VICIdial Admin using `config/asterisk/sip-carrier.template.conf` after substituting credentials. Set context `trunkinbound`, qualify enabled, ulaw/alaw, direct media disabled, and registration only if required by the provider. Confirm `sip show registry` says Registered and `sip show peer BTCL096` is reachable.
+Create carrier `BTCL096` in VICIdial Admin using `config/asterisk/sip-carrier.template.conf` after substituting credentials. Set context `trunkinbound`, qualify enabled, ulaw/alaw, direct media disabled, and registration only if required by the provider. Install the carrier dialplan from `config/asterisk/outbound-dialplan.template.conf`. It deliberately permits only prefix 9 plus an 11-digit national number beginning with 0. Set `servers.rebuild_conf_files=Y`, let `ADMIN_keepalive_ALL.pl` regenerate the file, reload the dialplan, and confirm the pattern appears under `vicidial-auto-external`. Confirm `sip show registry` says Registered and `sip show peer BTCL096` is reachable.
 
 Replace placeholder PJSIP external media/signaling addresses with the real public IP, retain correct local networks, reload PJSIP only during a maintenance window, and verify no literal `SERVER_EXTERNAL_IP` remains.
 
@@ -52,7 +52,7 @@ Install the supplied jail and replace the trusted IP. Ensure `/var/log/asterisk/
 
 ## 10. Final tests
 
-Run `scripts/verify.sh`. Then test: phone registration; agent login; group selection; PAUSED then READY while a call waits; DID/DTMF/timeout; queue-to-agent bridge; no duplicate popup; lookup known/unknown/error; field autofill and DB persistence; minimize/drag/disposition; MOH; recording; disposition list; outbound manual dialing; Asterisk reload warnings; Fail2ban ban/unban; log rotation.
+Run `scripts/verify.sh`. Then test: phone registration; agent login; group selection; PAUSED then READY while a call waits; DID/DTMF/timeout; queue-to-agent bridge; no duplicate popup; lookup known/unknown/error; field autofill and DB persistence; minimize/drag/disposition; MOH; recording; disposition list; outbound manual dialing to an approved test number; correct outbound caller ID; Asterisk reload warnings; Fail2ban ban/unban; log rotation.
 
 ## 11. Rollback
 

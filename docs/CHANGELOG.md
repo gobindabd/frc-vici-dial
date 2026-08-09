@@ -14,3 +14,4 @@
 - Standardized inbound readiness: INBOUND_MAN level 1.0, group choice enabled for all normal agents.
 - Enabled campaign-scoped manual outbound calls for INBOUND agents, using list 1000 without changing user-level permissions.
 - Added reusable, documented SQL templates for creating campaigns/lists and VICIdial agents/SIP phones safely.
+- Added the missing BTCL outbound carrier dialplan for restricted 11-digit national calls and ensured VICIdial regenerates its dialplan after carrier changes.

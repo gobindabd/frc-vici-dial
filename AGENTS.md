@@ -15,6 +15,7 @@ Custom behavior:
 7. IVR and MOH use the same `bn-BD-NabanitaNeural` voice.
 8. Manual outbound calls use prefix 9 and generated pattern `_90XXXXXXXXXX`; the route strips the prefix and sends the national number through `SIP/BTCL096`. The database carrier entry is authoritative—never hand-edit generated `extensions-vicidial.conf`.
 9. INBOUND and OUTBOUND must use `omit_phone_code=Y` because agents enter complete 11-digit national numbers. Diagnose no-console attempts through `vicidial_dial_log.extension` before changing Asterisk.
+10. Internal chat requires global `allow_chats=1`, campaign `allow_chats=Y`, and `AGENTS.agent_allowed_chat_groups=' --ALL-GROUPS-- '`. It is internal staff chat, not customer web chat.
 
 After changes run `scripts/verify.sh`. Scan for secrets before every commit.
 

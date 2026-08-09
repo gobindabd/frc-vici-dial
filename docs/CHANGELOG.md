@@ -16,3 +16,4 @@
 - Added reusable, documented SQL templates for creating campaigns/lists and VICIdial agents/SIP phones safely.
 - Added the missing BTCL outbound carrier dialplan for restricted 11-digit national calls and ensured VICIdial regenerates its dialplan after carrier changes.
 - Corrected manual dialing to omit the separate lead phone code, preventing malformed 13-digit extensions from stopping before Asterisk.
+- Enabled VICIdial internal chat globally and for both campaigns, allowing all standard agents to chat across logged-in user groups.

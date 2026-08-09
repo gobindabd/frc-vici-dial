@@ -6,6 +6,8 @@ Manual outbound calls use campaign access prefix `9`. The restricted carrier rou
 
 Both campaigns set `omit_phone_code=Y`. This is required because agents enter the complete national number: otherwise VICIdial prepends the lead's separate phone code and constructs an invalid extension such as `9101720039748`, which never reaches the Asterisk route.
 
+VICIdial internal chat is enabled globally and on both campaigns. Members of the `AGENTS` user group can discover and chat with logged-in users across all user groups through the **CHAT INTERNAL** panel. This enables staff chat only; no public/customer web-chat endpoint is configured.
+
 Start with [docs/INSTALL.md](docs/INSTALL.md). Never commit `.env` or production credentials.
 
 ## Layout

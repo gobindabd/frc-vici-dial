@@ -23,6 +23,7 @@ Execute SQL in numeric order. The installer renders placeholders automatically.
 3. `30_support_dispositions.sql`: adds 47 selectable SUPPORT outcomes. Global built-ins such as SALE, NI, CALLBK, A, B, DNC, DC, DEC, N/NA, DROP, and NEW are not duplicated.
 4. `40_screen_labels.sql`: maps Customer ID, Package, Package Status, and Current Balance for INBOUND.
 5. `50_ivr_did_carrier.template.sql`: creates the menu, six menu options, DID, and SIP carrier. Verify in Admin: 0 CALLCENTER, 1 MARKETING, 2 ADMINISTRATION, 3 TECHNICAL, timeout CALLCENTER, invalid CALLCENTER.
+6. `60_internal_agent_chat.sql`: enables system/campaign internal chat and permits the AGENTS user group to chat across logged-in user groups.
 
 Verify that all active agents have `agent_choose_ingroups=1`. Agents select needed queues at login. INBOUND must remain `INBOUND_MAN`, auto dial level `1.0`, inbound enabled, with `manual_dial_override=ALLOW_ALL`, manual dial list 1000, dial prefix 9, and `omit_phone_code=Y`. This lets an INBOUND agent place a manual outbound call without disabling inbound queue delivery. OUTBOUND stays MANUAL level `0`, inbound disabled, with override `ALLOW_ALL`, manual dial list 1001, and the same prefix/phone-code behavior.
 
@@ -52,7 +53,7 @@ Install the supplied jail and replace the trusted IP. Ensure `/var/log/asterisk/
 
 ## 10. Final tests
 
-Run `scripts/verify.sh`. Then test: phone registration; agent login; group selection; PAUSED then READY while a call waits; DID/DTMF/timeout; queue-to-agent bridge; no duplicate popup; lookup known/unknown/error; field autofill and DB persistence; minimize/drag/disposition; MOH; recording; disposition list; outbound manual dialing to an approved test number; correct outbound caller ID; Asterisk reload warnings; Fail2ban ban/unban; log rotation.
+Run `scripts/verify.sh`. Then test: phone registration; two simultaneous agent logins and two-way **CHAT INTERNAL** messaging; group selection; PAUSED then READY while a call waits; DID/DTMF/timeout; queue-to-agent bridge; no duplicate popup; lookup known/unknown/error; field autofill and DB persistence; minimize/drag/disposition; MOH; recording; disposition list; outbound manual dialing to an approved test number; correct outbound caller ID; Asterisk reload warnings; Fail2ban ban/unban; log rotation.
 
 ## 11. Rollback
 

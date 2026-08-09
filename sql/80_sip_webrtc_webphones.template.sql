@@ -24,7 +24,7 @@ WHERE active='Y' AND user_group='AGENTS';
 
 UPDATE system_settings
 SET default_webphone='1',
-    webphone_url=IF(LENGTH(webphone_url)>5,webphone_url,'https://phone.viciphone.com/viciphone.php');
+    webphone_url='https://__PUBLIC_FQDN__/viciphone/viciphone.php';
 
 UPDATE servers SET rebuild_conf_files='Y' WHERE active='Y';
 

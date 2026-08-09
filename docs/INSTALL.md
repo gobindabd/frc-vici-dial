@@ -27,6 +27,8 @@ Execute SQL in numeric order. The installer renders placeholders automatically.
 7. `70_agent_visibility.sql`: enables agent-sidebar status duration and each agent's own call-log view for the AGENTS group.
 8. `80_sip_webrtc_webphones.template.sql`: creates `frm_webphone` and converts standard phones to embedded chan_sip WebRTC phones. Run the certificate sync first.
 
+The installer deploys the FRC-branded VICIphone 3.0 under `/srv/www/htdocs/viciphone` and sets System Settings → Webphone URL to the local HTTPS endpoint. This avoids dependence on the hosted VICIphone logo and keeps the phone frontend version reproducible.
+
 Verify that all active agents have `agent_choose_ingroups=1`. Agents select needed queues at login. INBOUND must remain `INBOUND_MAN`, auto dial level `1.0`, inbound enabled, with `manual_dial_override=ALLOW_ALL`, manual dial list 1000, dial prefix 9, and `omit_phone_code=Y`. This lets an INBOUND agent place a manual outbound call without disabling inbound queue delivery. OUTBOUND stays MANUAL level `0`, inbound disabled, with override `ALLOW_ALL`, manual dial list 1001, and the same prefix/phone-code behavior.
 
 ## 5. SIP carrier and NAT

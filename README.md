@@ -12,6 +12,7 @@ The `AGENTS` group also has **Agent Status View Time** and **Agent Call Log View
 
 All 25 standard phones are embedded SIP WebRTC phones. They deliberately use `chan_sip` protocol `SIP`—not PJSIP—with configuration template `frm_webphone`, WSS on TCP 8089, DTLS-SRTP/ICE, RTP 10000–20000, and Opus/ulaw/alaw. See [docs/WEBRTC.md](docs/WEBRTC.md) for certificate renewal, browser permissions, testing, and troubleshooting.
 The agent screen waits five seconds for the embedded phone to register and then calls the agent conference automatically; normal logins do not require **Call Agent Again**.
+The Webphone URL uses the repository's locally hosted VICIphone 3.0 with the FRC Broadband header logo.
 
 Start with [docs/INSTALL.md](docs/INSTALL.md). Never commit `.env` or production credentials.
 

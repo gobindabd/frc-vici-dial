@@ -22,3 +22,4 @@
 # 2026-08-10
 
 - Enabled VICIdial's supported five-second WebRTC login delay so the agent conference call starts automatically after browser-phone registration.
+- Self-hosted VICIphone 3.0 and replaced its stock VICIphone header with the FRC Broadband logo.

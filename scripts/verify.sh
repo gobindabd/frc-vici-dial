@@ -6,6 +6,9 @@ php -l /srv/www/htdocs/agc/vicidial.php
 php -l /srv/www/htdocs/agc/options.php
 grep -Eq "webphone_call_seconds[[:space:]]*=[[:space:]]*'5'" /srv/www/htdocs/agc/options.php
 php -l /srv/www/htdocs/frcbd/customer_lookup.php
+php -l /srv/www/htdocs/viciphone/viciphone.php
+test "$(identify -format '%wx%h' /srv/www/htdocs/viciphone/images/wp_logo.png)" = '232x42'
+curl -fsS "https://${PUBLIC_FQDN:?}/viciphone/viciphone.php" -H "Referer: https://${PUBLIC_FQDN}/agc/vicidial.php" | grep -q 'id="logo_img"'
 asterisk -rx 'sip show registry'
 asterisk -rx 'sip show peer 100'
 asterisk -rx 'moh show files'

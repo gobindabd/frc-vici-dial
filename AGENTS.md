@@ -18,6 +18,7 @@ Custom behavior:
 10. Internal chat requires global `allow_chats=1`, campaign `allow_chats=Y`, and `AGENTS.agent_allowed_chat_groups=' --ALL-GROUPS-- '`. It is internal staff chat, not customer web chat.
 11. The AGENTS group owns visibility policy: `agent_status_view_time=Y` and `agent_call_log_view=Y`; leave per-user call-log overrides disabled unless explicitly requested.
 12. All standard agent phones are chan_sip WebRTC: `protocol=SIP`, `is_webphone=Y`, template `frm_webphone`. Never convert them to PJSIP. Sync certificates into `/etc/asterisk/keys` after ACME renewal.
+13. System Webphone URL must use the local FRC-branded VICIphone at `https://PUBLIC_FQDN/viciphone/viciphone.php`; preserve upstream license/commit metadata when updating it.
 
 After changes run `scripts/verify.sh`. Scan for secrets before every commit.
 

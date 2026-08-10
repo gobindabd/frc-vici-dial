@@ -24,7 +24,7 @@ The separate owner/admin monitoring and reporting CRM is deployed at `https://ca
 
 - `assets/`: logos, production-ready WAV files, and Bangla source copy
 - `config/`: hardened configuration templates
-- `sql/`: idempotent deployment SQL plus reusable campaign, list, agent, and phone templates
+- `sql/`: complete idempotent deployment SQL for both campaigns, four inbound groups, lists, agents, phones, dispositions, labels, IVR, chat, visibility, breaks and WebRTC, plus reusable creation templates
 - `web/`: secure server-side billing proxy
 - `patches/`: agent-panel patch against stock VICIdial
 - `scripts/`: backup, install, verification, and audio-generation helpers

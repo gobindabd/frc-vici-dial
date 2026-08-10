@@ -12,6 +12,8 @@ The `AGENTS` group also has **Agent Status View Time** and **Agent Call Log View
 
 INBOUND and OUTBOUND use mandatory native VICIdial pause reasons: 5-minute (`BRK05`), 10-minute (`BRK10`), 20-minute (`BRK20`), 30-minute (`BRK30`), 60-minute (`BRK60`) and 90-minute (`BRK90`) breaks, plus lunch (`LUNCH`) and meeting (`MEET`). The timed breaks enforce automatic limits.
 
+Every inbound and outbound agent call is recorded with VICIdial `ALLFORCE`. The same forced policy is applied to all four inbound groups so queue overrides cannot disable campaign recording.
+
 All 25 standard phones are embedded SIP WebRTC phones. They deliberately use `chan_sip` protocol `SIP`—not PJSIP—with configuration template `frm_webphone`, WSS on TCP 8089, DTLS-SRTP/ICE, RTP 10000–20000, and Opus/ulaw/alaw. See [docs/WEBRTC.md](docs/WEBRTC.md) for certificate renewal, browser permissions, testing, and troubleshooting.
 The agent screen waits five seconds for the embedded phone to register and then calls the agent conference automatically; normal logins do not require **Call Agent Again**.
 The Webphone URL uses the repository's locally hosted VICIphone 3.0 with the FRC Broadband header logo.

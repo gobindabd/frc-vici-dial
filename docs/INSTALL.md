@@ -18,7 +18,7 @@ Run `asterisk -rx 'sip show registry'`, `asterisk -rx 'core show channels'`, `sy
 
 Execute SQL in numeric order. The installer renders placeholders automatically.
 
-1. `10_campaigns_groups_lists.sql`: creates INBOUND/OUTBOUND with their live dial method, prefix, recording, manual-dial and screen-label settings; creates lists 1000/1001; reassigns default lists 998/999; and creates the four colored queues with their customer lookup URL and queue behavior. Automatic WEBFORM launch is `NONE` because the lookup is embedded.
+1. `10_campaigns_groups_lists.sql`: creates INBOUND/OUTBOUND with their live dial method, prefix, forced recording, manual-dial and screen-label settings; creates lists 1000/1001; reassigns default lists 998/999; and creates the four colored queues with forced recording, their customer lookup URL and queue behavior. Automatic WEBFORM launch is `NONE` because the lookup is embedded.
 2. `20_agents_phones.sql`: creates 25 phones/users and fresh numeric credentials. Save the final credential table securely. Review collisions and change any weak value.
 3. `30_support_dispositions.sql`: adds 47 selectable SUPPORT outcomes. Global built-ins such as SALE, NI, CALLBK, A, B, DNC, DC, DEC, N/NA, DROP, and NEW are not duplicated.
 4. `40_screen_labels.sql`: maps Customer ID, Package, Package Status, and Current Balance for INBOUND.

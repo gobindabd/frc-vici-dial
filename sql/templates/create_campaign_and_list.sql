@@ -11,7 +11,7 @@ INSERT INTO vicidial_campaigns
 VALUES
     ('__CAMPAIGN_ID__', '__CAMPAIGN_NAME__', 'Y', '__DIAL_METHOD__', '__AUTO_DIAL_LEVEL__',
      '__ALLOW_INBOUND__', '__CLOSER_CAMPAIGNS__', '24hours', '9', 'Y',
-     'ALLOW_ALL', __LIST_ID__, 'ONDEMAND')
+     'ALLOW_ALL', __LIST_ID__, 'ALLFORCE')
 ON DUPLICATE KEY UPDATE
     campaign_name=VALUES(campaign_name), active='Y', dial_method=VALUES(dial_method),
     auto_dial_level=VALUES(auto_dial_level), campaign_allow_inbound=VALUES(campaign_allow_inbound),

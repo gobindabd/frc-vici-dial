@@ -32,3 +32,4 @@
 - Enhanced the owner dashboard with responsive circular charts for connection quality, call direction and agent readiness plus improved inbound/outbound hourly bars.
 - Completed the reproducible campaign and inbound-group SQL with the live dial prefix, recording policy, queue colors, fronter display and recording-override values instead of relying on database defaults.
 - Allowed explicitly assigned CRM Super Admins to view complete customer phone numbers in live calls and call history while retaining VICIdial phone masking for every other role.
+- Enabled mandatory `ALLFORCE` recording for INBOUND, OUTBOUND and all four inbound groups, and made forced recording the reusable campaign-template default.

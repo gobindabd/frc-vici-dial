@@ -36,7 +36,7 @@ Historical queries must union the live and matching `_archive` table only for th
 - The 25 AGENTS users are level 1 and must never be able to enter the CRM.
 - `vicidial_user_log` contains LOGIN/LOGOUT events. Fine-grained READY/PAUSE/CALL/DISPO time comes from `vicidial_agent_log`, not a nonexistent `vicidial_agent_time_log` table.
 - Only `BTCL096` is active. Carrier logging is enabled, but current carrier-log channels are `Local/...`, so carrier identity cannot safely be inferred from the channel alone.
-- `recording_log` and the recording directories were empty during inspection. INBOUND and OUTBOUND recording policy is `ONDEMAND`; inbound groups do not override recording.
+- Recording was initially empty during inspection. INBOUND, OUTBOUND and all four inbound groups now use `ALLFORCE`; completed connected agent calls should populate `recording_log` and the recording directories.
 - Existing useful indexes cover the normal date/user/live lookups. No core index change is proposed now. Slow-query evidence must precede any future index proposal.
 
 ## 3. Proposed application architecture
@@ -169,4 +169,4 @@ The first implementation should ship with an explicit BTCL096 mapping proposal a
 
 ### Post-deployment decisions
 
-Decide whether to enable VICIdial password hashing as its own controlled project. Decide whether LUNCH and MEET need enforced limits. Decide whether recording access should be enabled and whether INBOUND/OUTBOUND recording should remain ONDEMAND. Add verified mapping/rates before introducing another vendor or treating calculated costs as billable totals.
+Decide whether to enable VICIdial password hashing as its own controlled project. Decide whether LUNCH and MEET need enforced limits. Decide which management roles receive recording playback access and define recording retention before storage grows. Add verified mapping/rates before introducing another vendor or treating calculated costs as billable totals.

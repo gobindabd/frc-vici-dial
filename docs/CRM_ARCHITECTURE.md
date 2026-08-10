@@ -98,7 +98,7 @@ The login form posts only over HTTPS. The authentication adapter queries one act
 1. In current legacy mode, compare the submitted password to the existing `pass` using constant-time comparison. Never return, cache, copy, audit or log either value.
 2. When VICIdial hashing is enabled later, validate `pass_hash` through a compatible reviewed adapter; do not silently fall back to plaintext.
 3. Require `active='Y'`, `api_only_user='0'`, `user_level>=7`, `view_reports='1'`, and an allowed CRM role. Level-1 agents are rejected.
-4. Apply VICIdial privacy fields (`admin_hide_phone_data`, `admin_hide_lead_data`), viewable groups/campaigns, `access_recordings`, and `export_reports` on every relevant request.
+4. Apply VICIdial privacy fields (`admin_hide_phone_data`, `admin_hide_lead_data`), viewable groups/campaigns, `access_recordings`, and `export_reports` on every relevant request. The explicitly assigned owner CRM `super_admin` role may view full phone numbers; other roles continue to follow `admin_hide_phone_data`.
 
 Suggested roles are Super Admin, Admin, Supervisor and Read-only Management. The role mapping restricts existing VICIdial privileges; it never elevates beyond them. Bootstrap the existing level-9 admin as Super Admin only when the schema is approved.
 

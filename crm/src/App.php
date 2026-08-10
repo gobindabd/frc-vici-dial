@@ -224,7 +224,7 @@ final class App
 
     private function mask(array &$payload): void
     {
-        $canView = ($this->auth->user()['admin_hide_phone_data'] ?? '0') === '0';
+        $canView = $this->auth->canViewPhoneData();
         array_walk_recursive($payload, function (&$value, $key) use ($canView) {
             if (in_array($key, ['phone_number','callerid'], true)) $value = Security::phone((string)$value, $canView, $this->config['phone_mask_visible_digits']);
         });

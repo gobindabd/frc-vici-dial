@@ -17,6 +17,8 @@ uses a dedicated read-only MariaDB identity.
 - Owner attention center for stale agents, over-limit breaks and long calls.
 - CRM settings, role-based permissions, secure sessions, CSRF, login throttling,
   privacy masking, CSP headers and audit logging.
+- CRM Super Admins can view complete customer phone numbers; other roles continue
+  to follow VICIdial's `admin_hide_phone_data` privacy setting.
 
 ## Deployment
 

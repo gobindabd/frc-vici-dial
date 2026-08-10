@@ -100,6 +100,15 @@ final class Auth
         return (int)$stmt->fetchColumn() > 0;
     }
 
+    public function canViewPhoneData(): bool
+    {
+        $user = $this->user();
+        return $user !== null && (
+            ($user['role_key'] ?? '') === 'super_admin' ||
+            ($user['admin_hide_phone_data'] ?? '1') === '0'
+        );
+    }
+
     public function audit(?string $user, string $action, string $result, ?string $type, ?string $id, string $ip, array $details = []): void
     {
         $stmt = $this->db->crm->prepare("INSERT INTO crm_audit_log

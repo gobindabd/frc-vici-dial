@@ -31,3 +31,4 @@
 - Built and deployed the separate FRC Command Center owner CRM with secure VICIdial-admin authentication, responsive executive UI, live monitoring, agent/call/campaign/vendor reports, recording controls, attention center, settings, exports and audit logging.
 - Enhanced the owner dashboard with responsive circular charts for connection quality, call direction and agent readiness plus improved inbound/outbound hourly bars.
 - Completed the reproducible campaign and inbound-group SQL with the live dial prefix, recording policy, queue colors, fronter display and recording-override values instead of relying on database defaults.
+- Allowed explicitly assigned CRM Super Admins to view complete customer phone numbers in live calls and call history while retaining VICIdial phone masking for every other role.

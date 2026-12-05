@@ -176,7 +176,22 @@ final class App
     private function recordingPath(array $record): ?string
     {
         $candidates = [];
-        if (!empty($record['location']) && !preg_match('#^https?://#i', $record['location'])) $candidates[] = $record['location'];
+        if (!empty($record['location'])) {
+            if (!preg_match('#^https?://#i', $record['location'])) {
+                $candidates[] = $record['location'];
+            } else {
+                // VICIdial commonly stores a public URL while the same file is
+                // available locally. Trust only its basename, then resolve it
+                // beneath the configured allowlisted roots.
+                $urlPath = parse_url($record['location'], PHP_URL_PATH);
+                $locationFile = is_string($urlPath) ? basename($urlPath) : '';
+                if (preg_match('/^[A-Za-z0-9_.-]+\.(mp3|wav)$/i', $locationFile)) {
+                    foreach ($this->config['recording_roots'] as $root) {
+                        foreach (['', '/MP3'] as $sub) $candidates[] = rtrim($root, '/') . $sub . '/' . $locationFile;
+                    }
+                }
+            }
+        }
         foreach ($this->config['recording_roots'] as $root) {
             foreach (['', '/MP3'] as $sub) {
                 foreach (['.mp3','.wav','.WAV'] as $ext) $candidates[] = rtrim($root, '/') . $sub . '/' . $record['filename'] . $ext;

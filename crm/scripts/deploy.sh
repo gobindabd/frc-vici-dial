@@ -5,6 +5,7 @@ repo_dir="$(cd "$(dirname "$0")/../.." && pwd)"
 test "$(id -u)" -eq 0 || { echo 'Run as root'; exit 1; }
 command -v mysql >/dev/null
 command -v php >/dev/null
+command -v setfacl >/dev/null
 
 backup_dir="/root/vicibox/backups/crm-$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$backup_dir"
@@ -36,6 +37,9 @@ mysql -e "CREATE USER IF NOT EXISTS 'frc_crm_app'@'localhost' IDENTIFIED BY '$ap
 
 admin_user="$(mysql -N asterisk -e "SELECT user FROM vicidial_users WHERE active='Y' AND api_only_user='0' AND user_level>=7 AND view_reports='1' ORDER BY user_level DESC,user_id LIMIT 1")"
 test -n "$admin_user" || { echo 'No eligible VICIdial administrator found'; exit 1; }
+# The CRM Super Admin must also hold VICIdial's native recording permission.
+# The stream endpoint requires both layers; this grants only the selected owner.
+mysql asterisk -e "UPDATE vicidial_users SET access_recordings='1' WHERE user='$admin_user' LIMIT 1;"
 mysql frc_vicidial_crm -e "INSERT INTO crm_user_roles (vicidial_user,role_id,active,assigned_by)
   SELECT '$admin_user',role_id,1,'SYSTEM' FROM crm_roles WHERE role_key='super_admin'
   ON DUPLICATE KEY UPDATE role_id=VALUES(role_id),active=1;"
@@ -45,6 +49,11 @@ install -o root -g www -m 0640 "$repo_dir"/crm/src/*.php /opt/frc-vicidial-crm/
 install -d -o root -g www -m 0755 /srv/www/htdocs/crm/assets
 install -o root -g www -m 0644 "$repo_dir/crm/public/index.php" /srv/www/htdocs/crm/index.php
 install -o root -g www -m 0644 "$repo_dir"/crm/public/assets/* /srv/www/htdocs/crm/assets/
+
+# Apache streams authenticated local recordings through PHP. Grant its service
+# account traverse-only access to the protected Asterisk spool parent; files
+# remain read-only and the parent directory cannot be listed by wwwrun.
+setfacl -m u:wwwrun:--x /var/spool/asterisk
 
 umask 0077
 sed -e "s/'READ_CHANGE_ME'/'$read_password'/" \

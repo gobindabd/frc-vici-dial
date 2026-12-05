@@ -22,6 +22,8 @@ Custom behavior:
 14. The owner CRM is deployed separately at `/crm`: never alter core VICIdial tables for it. Use the `frc_crm_read` read-only VICIdial account, `frc_crm_app` for the separate CRM database, `/opt/frc-vicidial-crm` for private code, and `/etc/frc-vicidial-crm.php` for secrets.
 15. Native pause-code mapping is BRK05/BRK10/BRK20/BRK30/BRK60/BRK90 → BREAK, LUNCH → LUNCH, MEET → MEETING. Both campaigns use `agent_pause_codes_active=FORCE`; timed breaks enforce 300/600/1200/1800/3600/5400-second limits.
 16. Recording is mandatory: INBOUND, OUTBOUND, CALLCENTER, MARKETING, ADMINISTRATION and TECHNICAL use `ALLFORCE`. Do not downgrade recording without explicit approval; monitor storage and `recording_log`.
+17. CRM recording playback requires both `recordings.play` and VICIdial `access_recordings=1`. `crm/scripts/deploy.sh` grants the native flag only to the selected CRM Super Admin; the endpoint resolves files beneath allowlisted local roots.
+18. The CRM deploy applies `user:wwwrun:--x` ACL to `/var/spool/asterisk` so Apache can traverse to `monitorDONE`; do not replace it with broad spool permissions.
 
 After changes run `scripts/verify.sh`. Scan for secrets before every commit.
 

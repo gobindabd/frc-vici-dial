@@ -32,7 +32,7 @@ Historical queries must union the live and matching `_archive` table only for th
 ### Current production observations
 
 - `pass_hash_enabled=0`; current VICIdial passwords are legacy plaintext values of 5–9 characters. The CRM must never copy or log them. Enabling VICIdial password hashing is recommended as a separate, planned VICIdial security change.
-- One active level-9 ADMIN user exists. It has report/export/admin access but currently `access_recordings=0`; recording playback must remain denied until that VICIdial permission is deliberately granted.
+- The selected active owner administrator receives `access_recordings=1` when assigned the CRM Super Admin role. Playback still requires the CRM `recordings.play` permission and is streamed through the protected application endpoint.
 - The 25 AGENTS users are level 1 and must never be able to enter the CRM.
 - `vicidial_user_log` contains LOGIN/LOGOUT events. Fine-grained READY/PAUSE/CALL/DISPO time comes from `vicidial_agent_log`, not a nonexistent `vicidial_agent_time_log` table.
 - Only `BTCL096` is active. Carrier logging is enabled, but current carrier-log channels are `Local/...`, so carrier identity cannot safely be inferred from the channel alone.
@@ -131,7 +131,9 @@ Search recording metadata by indexed date/user/lead/call identifiers with pagina
 5. Require a separate `recordings.download` permission for attachment responses.
 6. Audit play/download by username and recording ID, never by filesystem path.
 
-Remote recording URLs, if introduced, must be HTTPS and host-allowlisted; do not implement a generic URL proxy. At present there are no recordings to expose, and the only active admin lacks the VICIdial recording-access flag.
+Remote recording URLs, if introduced, must be HTTPS and host-allowlisted; do not implement a generic URL proxy. Current recordings are resolved only from allowlisted local recording roots and streamed through authenticated PHP.
+
+On ViciBox, `/var/spool/asterisk` is not traversable by Apache by default. Deployment applies an execute-only ACL for `wwwrun` on that parent. It does not grant directory listing or write permission; recording files remain protected behind the authenticated stream route.
 
 ## 8. Vendor identification and usage
 

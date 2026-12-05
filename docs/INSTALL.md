@@ -32,7 +32,7 @@ The installer deploys the FRC-branded VICIphone 3.0 under `/srv/www/htdocs/vicip
 
 ## Owner CRM
 
-Run `crm/scripts/deploy.sh` after the core VICIdial setup. It creates the separate CRM schema and least-privilege database identities, installs private code outside the webroot, installs the `/crm` public entrypoint, generates `/etc/frc-vicidial-crm.php`, and bootstraps the highest eligible VICIdial administrator as Super Admin. The script creates a timestamped backup before updates. Then run `crm/scripts/verify.sh` and test login through HTTPS.
+Run `crm/scripts/deploy.sh` after the core VICIdial setup. It creates the separate CRM schema and least-privilege database identities, installs private code outside the webroot, installs the `/crm` public entrypoint, generates `/etc/frc-vicidial-crm.php`, and bootstraps the highest eligible VICIdial administrator as Super Admin with native recording access. The script creates a timestamped backup before updates. Then run `crm/scripts/verify.sh` and test login and recording playback through HTTPS.
 
 Verify that all active agents have `agent_choose_ingroups=1`. Agents select needed queues at login. INBOUND must remain `INBOUND_MAN`, auto dial level `1.0`, inbound enabled, with `manual_dial_override=ALLOW_ALL`, manual dial list 1000, dial prefix 9, and `omit_phone_code=Y`. This lets an INBOUND agent place a manual outbound call without disabling inbound queue delivery. OUTBOUND stays MANUAL level `0`, inbound disabled, with override `ALLOW_ALL`, manual dial list 1001, and the same prefix/phone-code behavior.
 

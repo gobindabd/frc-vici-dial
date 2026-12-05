@@ -165,9 +165,11 @@ final class VicidialRepository
     public function recordings(string $start, string $end, int $page): array
     {
         $limit = 50; $offset = (max(1, $page) - 1) * $limit;
-        $stmt = $this->db->prepare("SELECT recording_id,start_time,length_in_sec,filename,lead_id,user,vicidial_id
-          FROM recording_log WHERE start_time>=:start AND start_time<:end
-          ORDER BY start_time DESC LIMIT $limit OFFSET $offset");
+        $stmt = $this->db->prepare("SELECT r.recording_id,r.start_time,r.length_in_sec,r.filename,
+                 r.lead_id,r.user,r.vicidial_id,COALESCE(l.phone_number,'') phone_number
+          FROM recording_log r LEFT JOIN vicidial_list l ON l.lead_id=r.lead_id
+          WHERE r.start_time>=:start AND r.start_time<:end
+          ORDER BY r.start_time DESC LIMIT $limit OFFSET $offset");
         $stmt->execute(['start' => $start, 'end' => $end]);
         return $stmt->fetchAll();
     }

@@ -22,7 +22,7 @@ Current scale is small (28 VICIdial users, 101 agent-log rows, 47 total call-log
 | Outbound history | `vicidial_log` and archive | indexed call date, lead ID, user, campaign, outcome, duration, number |
 | Inbound history | `vicidial_closer_log` and archive | indexed call date/user/campaign/number/unique ID; queue seconds, outcome and duration |
 | DID routing/history | `vicidial_did_log`, `vicidial_inbound_dids` | DID/extension, route, channel and caller metadata |
-| Recording search | `recording_log` and archive | indexed ID/user/lead/vicidial ID/filename; location and duration |
+| Recording search | `recording_log`, archive and `vicidial_list` | indexed ID/user/lead/vicidial ID/filename; customer mobile, location and duration |
 | Campaign monitor | `vicidial_campaigns`, `vicidial_hopper`, call logs, live tables | dial level, method, recording policy, live agents/calls, hopper and daily outcomes |
 | Carrier quality | `vicidial_server_carriers`, `vicidial_carrier_log` and archive, `vicidial_carrier_hour_counts` | configured carrier, dial/answer time, dial status, SIP cause/reason, hourly counts |
 | System health | `servers`, `server_updater` | heartbeat, Asterisk/server activity, channels, CPU idle, disk and uptime |

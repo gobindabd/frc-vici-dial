@@ -34,3 +34,4 @@
 - Allowed explicitly assigned CRM Super Admins to view complete customer phone numbers in live calls and call history while retaining VICIdial phone masking for every other role.
 - Enabled mandatory `ALLFORCE` recording for INBOUND, OUTBOUND and all four inbound groups, and made forced recording the reusable campaign-template default.
 - Enabled native VICIdial recording access for the CRM Super Admin during deployment, added verification for the permission, and fixed protected local MP3 resolution for VICIdial `-all.mp3` URL locations.
+- Added customer mobile numbers to CRM recording rows through the indexed lead relationship, preserving Super Admin visibility and masking for other roles.

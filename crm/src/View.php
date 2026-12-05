@@ -167,9 +167,9 @@ final class View
     private function recordings(array $rows,string $start,string $end): void
     {
         echo $this->dateToolbar($start,$end,'recordings','');
-        echo '<section class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Recorded</th><th>Agent</th><th>Lead</th><th>Call ID</th><th>Duration</th><th>Playback</th></tr></thead><tbody>';
-        if(!$rows) echo '<tr><td colspan="6" class="empty">No recordings exist in this period. Campaign recording is enabled for every agent call.</td></tr>';
-        foreach($rows as $r) { $play=(($this->auth->user()['access_recordings']??'0')==='1')?'<audio controls preload="none" src="?recording='.$r['recording_id'].'"></audio>':'<span class="locked">Permission required</span>'; echo '<tr><td>'.Security::e($r['start_time']).'</td><td>'.Security::e($r['user']).'</td><td>'.$r['lead_id'].'</td><td class="mono">'.Security::e($r['vicidial_id']).'</td><td>'.$this->duration((int)$r['length_in_sec']).'</td><td>'.$play.'</td></tr>'; }
+        echo '<section class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Recorded</th><th>Agent</th><th>Mobile number</th><th>Lead</th><th>Call ID</th><th>Duration</th><th>Playback</th></tr></thead><tbody>';
+        if(!$rows) echo '<tr><td colspan="7" class="empty">No recordings exist in this period. Campaign recording is enabled for every agent call.</td></tr>';
+        foreach($rows as $r) { $play=(($this->auth->user()['access_recordings']??'0')==='1')?'<audio controls preload="none" src="?recording='.$r['recording_id'].'"></audio>':'<span class="locked">Permission required</span>'; echo '<tr><td>'.Security::e($r['start_time']).'</td><td>'.Security::e($r['user']).'</td><td class="mono">'.Security::e($this->phone((string)$r['phone_number'])).'</td><td>'.$r['lead_id'].'</td><td class="mono">'.Security::e($r['vicidial_id']).'</td><td>'.$this->duration((int)$r['length_in_sec']).'</td><td>'.$play.'</td></tr>'; }
         echo '</tbody></table></div></section>';
     }
 

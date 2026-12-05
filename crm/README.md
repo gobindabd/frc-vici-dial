@@ -12,6 +12,8 @@ uses a dedicated read-only MariaDB identity.
 - Agent performance, individual timeline and date-range reports.
 - Unified inbound/outbound call history, filters and protected CSV export.
 - Recording search with permission checks and secure byte-range streaming.
+- Recording rows show the customer mobile number from the matching VICIdial lead,
+  with the same owner visibility and masking rules used elsewhere in the CRM.
 - VICIdial URL locations are never fetched remotely: the CRM extracts only a
   validated filename and resolves it beneath the configured local recording roots.
 - Deployment grants Apache `wwwrun` execute-only ACL access to the Asterisk spool

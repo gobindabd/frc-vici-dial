@@ -30,7 +30,7 @@ if test -f /etc/frc-vicidial-crm.php; then
 fi
 
 mysql -e "CREATE USER IF NOT EXISTS 'frc_crm_read'@'localhost' IDENTIFIED BY '$read_password'; ALTER USER 'frc_crm_read'@'localhost' IDENTIFIED BY '$read_password';"
-for table in system_settings vicidial_users vicidial_user_groups phones vicidial_live_agents vicidial_agent_log vicidial_agent_log_archive vicidial_log vicidial_log_archive vicidial_closer_log vicidial_closer_log_archive recording_log recording_log_archive vicidial_auto_calls vicidial_conferences vicidial_campaigns vicidial_hopper vicidial_inbound_groups vicidial_inbound_dids vicidial_did_log vicidial_server_carriers vicidial_carrier_log vicidial_carrier_log_archive vicidial_carrier_hour_counts servers server_updater; do
+for table in system_settings vicidial_users vicidial_user_groups vicidial_list phones vicidial_live_agents vicidial_agent_log vicidial_agent_log_archive vicidial_log vicidial_log_archive vicidial_closer_log vicidial_closer_log_archive recording_log recording_log_archive vicidial_auto_calls vicidial_conferences vicidial_campaigns vicidial_hopper vicidial_inbound_groups vicidial_inbound_dids vicidial_did_log vicidial_server_carriers vicidial_carrier_log vicidial_carrier_log_archive vicidial_carrier_hour_counts servers server_updater; do
   mysql -e "GRANT SELECT ON asterisk.$table TO 'frc_crm_read'@'localhost';"
 done
 mysql -e "CREATE USER IF NOT EXISTS 'frc_crm_app'@'localhost' IDENTIFIED BY '$app_password'; ALTER USER 'frc_crm_app'@'localhost' IDENTIFIED BY '$app_password'; GRANT SELECT,INSERT,UPDATE,DELETE ON frc_vicidial_crm.* TO 'frc_crm_app'@'localhost'; FLUSH PRIVILEGES;"
